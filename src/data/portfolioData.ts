@@ -61,16 +61,16 @@ export const defaultProfile: DeveloperProfile = {
 };
 
 export const masterSkills: SkillItem[] = [
-  { name: "HTML & CSS", percentage: 95, icon: "html", category: "frontend" },
+  { name: "HTML & CSS", percentage: 90, icon: "html", category: "frontend" },
   { name: "JavaScript", percentage: 90, icon: "javascript", category: "language" },
-  { name: "TypeScript", percentage: 88, icon: "typescript", category: "language" },
+  { name: "TypeScript", percentage: 90, icon: "typescript", category: "language" },
   { name: "React.js", percentage: 90, icon: "react", category: "frontend" },
-  { name: "Next.js", percentage: 85, icon: "nextjs", category: "framework" },
-  { name: "Tailwind CSS", percentage: 92, icon: "tailwind", category: "styling" },
-  { name: "Node.js & Express", percentage: 82, icon: "nodejs", category: "backend" },
-  { name: "PostgreSQL & SQL", percentage: 80, icon: "database", category: "database" },
-  { name: "REST APIs & Integrations", percentage: 88, icon: "api", category: "backend" },
-  { name: "Git & Version Control", percentage: 88, icon: "git", category: "tool" }
+  { name: "Next.js", percentage: 75, icon: "nextjs", category: "framework" },
+  { name: "Tailwind CSS", percentage: 90, icon: "tailwind", category: "styling" },
+  { name: "Node.js & Express", percentage: 75, icon: "nodejs", category: "backend" },
+  { name: "PostgreSQL & SQL", percentage: 75, icon: "database", category: "database" },
+  { name: "REST APIs & Integrations", percentage: 75, icon: "api", category: "backend" },
+  { name: "Git & Version Control", percentage: 90, icon: "git", category: "tool" }
 ];
 
 export const techBadges = [

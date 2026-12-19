@@ -95,10 +95,10 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills = masterSki
             <span>MY SKILLS</span>
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight font-display">
-            Technologies I Master
+            Technologies I Use
           </h2>
           <p className="text-sm text-slate-600 mt-2 max-w-xl mx-auto">
-            Tools, frameworks, and software stacks leveraged to deliver production-ready software systems.
+            The tools and frameworks behind the systems I build, from React and Next.js front ends to Postgres-backed APIs.
           </p>
         </div>
 
@@ -120,7 +120,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills = masterSki
                     </span>
                   </div>
                   <span className="text-xs font-mono font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200">
-                    {skill.percentage}%
+                    {skill.percentage >= 85 ? 'Daily use' : 'Regular use'}
                   </span>
                 </div>
 
@@ -157,7 +157,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills = masterSki
                     </span>
                   </div>
                   <span className="text-xs font-mono font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200">
-                    {skill.percentage}%
+                    {skill.percentage >= 85 ? 'Daily use' : 'Regular use'}
                   </span>
                 </div>
 

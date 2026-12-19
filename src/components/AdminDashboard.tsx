@@ -1197,7 +1197,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                   <div>
                     <h2 className="text-xl font-bold text-white font-display">Technical Skills &amp; Proficiencies</h2>
-                    <p className="text-xs text-slate-400 mt-0.5">Adjust proficiency percentages, add tools, or re-order skills.</p>
+                    <p className="text-xs text-slate-400 mt-0.5">Set a skill to 85 or more to show "Daily use", lower for "Regular use". Add tools or re-order skills.</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <button
