@@ -25,9 +25,9 @@ export const Navbar: React.FC<NavbarProps> = ({
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
+    { name: 'Creative', href: '#straten' },
     { name: 'Projects', href: '#projects' },
     { name: 'Products', href: '#products' },
-    { name: 'Straten', href: '#straten' },
     { name: 'Blog', href: '#blog' },
     { name: 'Contact', href: '#contact' },
   ];
@@ -73,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {profile.name}
             </span>
             <span className="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium text-slate-600 bg-slate-100 border border-slate-200">
-              Web Developer
+              Creative & Developer
             </span>
           </div>
           {profile.photoUrl && (
@@ -86,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-600" aria-label="Main Navigation">
+        <nav className="hidden lg:flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-600" aria-label="Main Navigation">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.replace('#', '') || (link.href === '#home' && activeSection === '');
             return (
@@ -140,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden p-2 text-slate-700 hover:text-slate-950 transition-colors cursor-pointer rounded-xl border border-slate-200 bg-white"
+            className="lg:hidden p-2 text-slate-700 hover:text-slate-950 transition-colors cursor-pointer rounded-xl border border-slate-200 bg-white"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -153,11 +153,11 @@ export const Navbar: React.FC<NavbarProps> = ({
       {mobileMenuOpen && (
         <>
           <div
-            className="fixed inset-0 top-16 z-30 bg-slate-900/40 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 top-16 z-30 bg-slate-900/40 backdrop-blur-sm lg:hidden"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
-          <div className="relative z-40 md:hidden border-b border-slate-200 bg-white px-5 pt-3 pb-6 space-y-1.5 animate-fade-in shadow-xl">
+          <div className="relative z-40 lg:hidden border-b border-slate-200 bg-white px-5 pt-3 pb-6 space-y-1.5 animate-fade-in shadow-xl">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.replace('#', '') || (link.href === '#home' && activeSection === '');
               return (

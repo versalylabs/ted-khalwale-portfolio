@@ -18,10 +18,10 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
   };
 
   const principles = [
-    "Clean, maintainable architecture with TypeScript & modern components",
+    "Designs and edits that stay consistent from the first post to the last",
     "Direct communication, transparent milestones & on-schedule delivery",
-    "Mobile-first responsive design tested across phone, tablet & desktop",
-    "High performance, strict security & accessible semantic code"
+    "Mobile-first work tested across phone, tablet & desktop",
+    "Clear scope and deliverables, no surprises"
   ];
 
   return (
@@ -78,7 +78,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
               </div>
 
               <div className="pt-2 border-t border-white/[0.08] text-[11px] text-slate-400 font-mono">
-                Dedicated to clean engineering, not short-lived shortcuts.
+                Creative work, delivered on time.
               </div>
             </div>
 
@@ -175,14 +175,14 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
         {/* Bottom Copyright Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="text-center sm:text-left">
-            © {new Date().getFullYear()} {profile.name} — Web Developer & Software Developer.
+            © {new Date().getFullYear()} {profile.name} — Creative Designer, Video Editor & Developer.
           </div>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-2 text-slate-500 font-mono text-[11px]">
-            <span>Clean Code</span>
+            <span>Design</span>
             <span aria-hidden="true">·</span>
-            <span>Modern Web</span>
+            <span>Video</span>
             <span aria-hidden="true">·</span>
-            <span>Production Ready</span>
+            <span>Software</span>
             {onOpenAdmin && (
               <>
                 <span aria-hidden="true" className="hidden sm:inline">·</span>

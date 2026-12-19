@@ -36,11 +36,14 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
   if (!isOpen) return null;
 
   const projectOptions = [
+    'Design & Brand Content',
+    'Video Editing',
+    'Social Media & Marketing',
     'Business Management System',
     'Modern Website / Web App',
     'Interactive Dashboard',
     'Custom Business Software',
-    'Contract / Freelance Engineering',
+    'Contract / Freelance Work',
     'Other Inquiry'
   ];
 

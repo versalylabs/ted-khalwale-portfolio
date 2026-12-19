@@ -3,13 +3,13 @@ import React from 'react';
 export const CreativeMarquee: React.FC = () => {
   const marqueeItems = [
     'TED KHALWALE',
-    'MODERN WEBSITES',
-    'BUSINESS MANAGEMENT SYSTEMS',
-    'CUSTOM WEB APPLICATIONS',
-    'INTERACTIVE DASHBOARDS',
-    'REACT & NEXT.JS',
-    'CLEAN CODE ARCHITECTURE',
-    'SCALABLE FULL-STACK',
+    'BRAND & SOCIAL CONTENT',
+    'POSTER DESIGN',
+    'VIDEO EDITING',
+    'MARKETING',
+    'WEBSITES & WEB APPS',
+    'BUSINESS SOFTWARE',
+    'MAKING THINGS PEOPLE REMEMBER',
   ];
 
   return (

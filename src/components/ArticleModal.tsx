@@ -88,7 +88,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({ article, onClose }) 
 
         {/* Footer */}
         <div className="px-6 py-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-xs text-slate-500">
-          <span>Authored by Ted Khalwale · Web & Software Developer</span>
+          <span>Authored by Ted Khalwale · Creative & Developer</span>
           <button
             onClick={onClose}
             className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 rounded-full hover:bg-slate-800 transition-colors cursor-pointer"

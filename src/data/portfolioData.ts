@@ -9,11 +9,11 @@ import {
 
 export const defaultProfile: DeveloperProfile = {
   name: "Ted Khalwale",
-  title: "Web Developer & Software Developer",
-  headlineRole: "WEB DEVELOPER & SOFTWARE DEVELOPER",
-  specialty: "Modern Websites · Business Management Systems · Dashboards · Custom Software",
-  bio: "Software developer dedicated to crafting modern websites, reliable business management systems, interactive dashboards, and custom business applications.",
-  aboutDescription: "I build modern web applications and custom software that solve real operational challenges. From intuitive client portals and business management systems to high-performance websites and operational dashboards, I write clean, maintainable, and resilient code designed to scale.",
+  title: "Creative Designer, Video Editor & Developer",
+  headlineRole: "CREATIVE DESIGNER · VIDEO EDITOR · DEVELOPER",
+  specialty: "Brand & Social Content · Poster Design · Video Editing · Marketing · Websites & Software",
+  bio: "I'm a creative first. I design posters and brand content, edit video, run social media for businesses, and build websites and software when a project needs one.",
+  aboutDescription: "I create content. That means designing posts, posters and menus, editing videos, planning social media for businesses and, when a project needs more, building the website or system behind it. I run Straten Agency for design and marketing and VersalyLabs for software, so I can take an idea from the first sketch to something people can use.",
   location: "Nairobi, Kenya & Remote",
   timezone: "EAT (UTC+3) / Global Remote",
   email: "khalwaleted@gmail.com",
@@ -26,41 +26,44 @@ export const defaultProfile: DeveloperProfile = {
   yearsExperience: 2,
   focusAreas: [
     {
-      id: "websites",
-      title: "Modern Websites & Web Apps",
-      subtitle: "Fast, Responsive, Accessible",
-      description: "Custom web applications and responsive business websites engineered with modern React and Next.js, optimized for quick loads, intuitive navigation, and clean cross-device presentation.",
+      id: "design",
+      title: "Design & Brand Content",
+      subtitle: "Posts, Posters & Brand Kits",
+      description: "Social media posts, posters, menus and brand kits with a consistent look, designed for restaurants, real estate and small businesses.",
+      icon: "palette",
+      technologies: ["Photoshop", "Posters", "Social Posts", "Brand Kits"]
+    },
+    {
+      id: "video",
+      title: "Video & Motion",
+      subtitle: "Reels, Property Videos & Promos",
+      description: "Short videos, property walkthroughs and promo clips edited for social media, with motion graphics where they help.",
+      icon: "video",
+      technologies: ["After Effects", "Short-form Video", "Property Video", "Reels"]
+    },
+    {
+      id: "marketing",
+      title: "Marketing & Social Media",
+      subtitle: "Content Plans & Managed Social",
+      description: "Monthly content calendars, captions in English and Kiswahili, and managed social media for businesses through Straten Agency.",
+      icon: "megaphone",
+      technologies: ["Content Calendars", "Copywriting", "Instagram", "Facebook"]
+    },
+    {
+      id: "software",
+      title: "Websites & Software",
+      subtitle: "When a Project Needs More",
+      description: "Websites, dashboards and business systems built through VersalyLabs with React and Next.js.",
       icon: "globe",
-      technologies: ["React", "Next.js", "Tailwind CSS", "TypeScript"]
-    },
-    {
-      id: "business-systems",
-      title: "Business Management Systems",
-      subtitle: "Operations, Stock & Workflow",
-      description: "Centralized business software replacing fragmented spreadsheets with automated inventory tracking, order management, point-of-sale invoicing, and role-based staff permissions.",
-      icon: "briefcase",
-      technologies: ["Node.js", "Express", "PostgreSQL", "REST APIs"]
-    },
-    {
-      id: "dashboards",
-      title: "Interactive Dashboards",
-      subtitle: "Visual Metrics & Live Analytics",
-      description: "Data visualization interfaces presenting real-time business KPIs, revenue streams, and pipeline metrics in clean, interactive charts with exportable summaries.",
-      icon: "layout-dashboard",
-      technologies: ["React", "TypeScript", "Tailwind CSS", "Data Visualizations"]
-    },
-    {
-      id: "custom-software",
-      title: "Custom Business Software",
-      subtitle: "Tailored Tools & SaaS-Style Products",
-      description: "Bespoke digital software solutions, automated invoicing engines, client self-service portals, and structured API integrations built around exact business requirements.",
-      icon: "cpu",
-      technologies: ["Full-Stack", "Prisma", "PostgreSQL", "WebSockets"]
+      technologies: ["React", "Next.js", "TypeScript", "PostgreSQL"]
     }
   ]
 };
 
 export const masterSkills: SkillItem[] = [
+  { name: "Graphic Design (Photoshop)", percentage: 90, icon: "design", category: "creative" },
+  { name: "Video Editing & Motion", percentage: 90, icon: "video", category: "creative" },
+  { name: "Social Media & Content Marketing", percentage: 90, icon: "marketing", category: "creative" },
   { name: "HTML & CSS", percentage: 90, icon: "html", category: "frontend" },
   { name: "JavaScript", percentage: 90, icon: "javascript", category: "language" },
   { name: "TypeScript", percentage: 90, icon: "typescript", category: "language" },
@@ -362,6 +365,21 @@ export const featuredProjects: Project[] = [
 
 export const experienceData: ExperienceItem[] = [
   {
+    id: "straten-agency",
+    role: "Founder & Creative Lead",
+    company: "Straten Agency Limited",
+    location: "Nairobi, Kenya",
+    period: "Aug 2024 — Present",
+    description: "A Nairobi studio that makes social media content for restaurants, cafés, food businesses and other small businesses, from fixed-price content kits to fully managed social.",
+    achievements: [
+      "Started trading in August 2024 and incorporated as Straten Agency Limited in February 2026",
+      "Packaged the service into fixed-price monthly content kits, each delivered in 7 working days",
+      "Designs posts, captions in English and Kiswahili, posting calendars and short video edits for local food and small businesses",
+      "Offers managed social media and brand design, including menus, flyers, logos and brand kits"
+    ],
+    stack: ["Social Media Design", "Content Calendars", "Copywriting", "Short-form Video", "Brand Design"]
+  },
+  {
     id: "versalylabs",
     role: "Founder & Full-Stack Developer",
     company: "VersalyLabs",
@@ -376,21 +394,6 @@ export const experienceData: ExperienceItem[] = [
       "Wrote the product specs, runbooks and go-live checklists for each system alongside the code"
     ],
     stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL", "Neon", "Prisma", "Drizzle"]
-  },
-  {
-    id: "straten-agency",
-    role: "Founder & Creative Lead",
-    company: "Straten Agency Limited",
-    location: "Nairobi, Kenya",
-    period: "Aug 2024 — Present",
-    description: "A Nairobi studio that makes social media content for restaurants, cafés, food businesses and other small businesses, from fixed-price content kits to fully managed social.",
-    achievements: [
-      "Started trading in August 2024 and incorporated as Straten Agency Limited in February 2026",
-      "Packaged the service into fixed-price monthly content kits, each delivered in 7 working days",
-      "Designs posts, captions in English and Kiswahili, posting calendars and short video edits for local food and small businesses",
-      "Offers managed social media and brand design, including menus, flyers, logos and brand kits"
-    ],
-    stack: ["Social Media Design", "Content Calendars", "Copywriting", "Short-form Video", "Brand Design"]
   }
 ];
 

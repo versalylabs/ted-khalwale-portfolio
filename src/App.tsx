@@ -244,14 +244,14 @@ export default function App() {
             {/* My Skills: Mastered Technologies */}
             <SkillsSection skills={skills} />
 
+            <StratenSection />
+
             {/* Featured Projects: 01, 02, 03 */}
             <ProjectsGrid
               projects={projects}
               onSelectProject={(p) => setSelectedProject(p)}
               onExploreMore={() => handleNavigate('products')}
             />
-
-            <StratenSection />
 
 
             {/* Blog & Technical Insights */}

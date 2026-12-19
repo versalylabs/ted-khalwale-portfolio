@@ -95,10 +95,10 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills = masterSki
             <span>MY SKILLS</span>
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight font-display">
-            Technologies I Use
+            Skills & Tools
           </h2>
           <p className="text-sm text-slate-600 mt-2 max-w-xl mx-auto">
-            The tools and frameworks behind the systems I build, from React and Next.js front ends to Postgres-backed APIs.
+            Design, video and marketing work, plus the frameworks behind the websites and systems I build.
           </p>
         </div>
 

@@ -15,16 +15,16 @@ export const Hero: React.FC<HeroProps> = ({
 }) => {
   const [copiedCode, setCopiedCode] = useState(false);
 
-  const codeSnippet = `const developer = {
+  const codeSnippet = `const creative = {
   name: "${profile.name}",
-  role: "Web & Software Developer",
-  focus: [
-    "Modern Websites",
-    "Business Management Systems",
-    "Dashboards",
-    "Custom Software"
+  role: "Creative Designer & Developer",
+  makes: [
+    "Brand & Social Content",
+    "Posters",
+    "Video Edits",
+    "Websites & Software"
   ],
-  stack: ["React", "Next.js", "TypeScript", "Node.js"]
+  tools: ["Photoshop", "After Effects", "React"]
 };`;
 
   const handleCopyCode = () => {
@@ -67,13 +67,13 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Clean Bold Editorial Display Headline */}
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.08] font-display">
-              I design & build <br />
+              I create <br />
               <span className="text-slate-900 relative inline-block">
-                digital products
+                designs, videos & digital products
                 <span className="absolute bottom-1.5 left-0 right-0 h-3 bg-indigo-100 -z-10 rounded-sm" />
               </span>{' '}
               <br />
-              that drive business.
+              people remember.
             </h1>
 
             {/* Subheading Narrative */}
@@ -133,12 +133,12 @@ export const Hero: React.FC<HeroProps> = ({
             {/* Core Tooling Row */}
             <div className="pt-2">
               <div className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-3 flex items-center gap-2">
-                <span>CORE TECHNOLOGIES & TOOLING</span>
+                <span>TOOLS I WORK WITH</span>
                 <span className="h-[1px] flex-1 bg-slate-200" />
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                {['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Git'].map((tech) => (
+                {['Photoshop', 'After Effects', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL'].map((tech) => (
                   <span
                     key={tech}
                     className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium text-slate-700 bg-white border border-slate-200 shadow-sm"
@@ -163,7 +163,7 @@ export const Hero: React.FC<HeroProps> = ({
               {/* Portrait Image (Cutout) */}
               <img 
                 src={portraitSrc} 
-                alt={`Portrait of ${profile.name} - Web Developer`}
+                alt={`Portrait of ${profile.name} - Creative Designer and Developer`}
                 className="relative z-10 w-full h-[95%] object-cover object-top filter contrast-[1.02] drop-shadow-[0_12px_24px_rgba(15,23,42,0.12)] transition-transform duration-500 group-hover:scale-[1.02]"
                 loading="eager"
                 fetchPriority="high"
@@ -183,7 +183,7 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="absolute top-4 left-4 z-20 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl px-3.5 py-2 shadow-md flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-indigo-600" />
                 <span className="text-xs font-semibold text-slate-800">
-                  Full-Stack Engineering
+                  Creative + Code
                 </span>
               </div>
             </div>
@@ -195,7 +195,7 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
                 <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold text-slate-800">
                   <span className="text-indigo-600 font-bold">&lt;/&gt;</span>
-                  <span>developer.config.ts</span>
+                  <span>creative.config.ts</span>
                 </div>
                 
                 <div className="flex items-center gap-2">

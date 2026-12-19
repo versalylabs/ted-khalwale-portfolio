@@ -179,20 +179,20 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ profile, experience, s
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
               <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
-                <div className="font-bold text-slate-900">Modern Websites & Web Applications</div>
-                <p className="text-[11px] text-slate-600">Fast, accessible, mobile-first web platforms engineered with modern React and Next.js.</p>
+                <div className="font-bold text-slate-900">Design & Brand Content</div>
+                <p className="text-[11px] text-slate-600">Posts, posters, menus and brand kits for restaurants, real estate and small businesses.</p>
               </div>
               <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
-                <div className="font-bold text-slate-900">Business Management Systems</div>
-                <p className="text-[11px] text-slate-600">Centralized software for inventory management, order tracking, and point-of-sale invoicing.</p>
+                <div className="font-bold text-slate-900">Video & Motion</div>
+                <p className="text-[11px] text-slate-600">Reels, property videos and promo clips edited for social media.</p>
               </div>
               <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
-                <div className="font-bold text-slate-900">Interactive Dashboards & Analytics</div>
-                <p className="text-[11px] text-slate-600">Operational visibility tools presenting real-time business metrics and exportable summaries.</p>
+                <div className="font-bold text-slate-900">Marketing & Social Media</div>
+                <p className="text-[11px] text-slate-600">Content calendars and managed social media through Straten Agency.</p>
               </div>
               <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
-                <div className="font-bold text-slate-900">Custom Business Software & Integrations</div>
-                <p className="text-[11px] text-slate-600">Bespoke tools, billing systems, client portals, and secure API integrations built to spec.</p>
+                <div className="font-bold text-slate-900">Websites & Business Software</div>
+                <p className="text-[11px] text-slate-600">Websites, dashboards and business systems built through VersalyLabs.</p>
               </div>
             </div>
           </div>

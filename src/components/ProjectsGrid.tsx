@@ -51,7 +51,7 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
             Featured Projects & Systems
           </h2>
           <p className="text-sm text-slate-600 mt-2 max-w-2xl mx-auto leading-relaxed">
-            Real-world web applications, business management tools, and interactive dashboards engineered for reliability, speed, and real operational value.
+            Business management systems and web apps I build through VersalyLabs, from laundries and restaurants to dairy farms and sales teams.
           </p>
         </div>
 

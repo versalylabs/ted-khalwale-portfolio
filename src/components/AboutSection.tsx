@@ -1,6 +1,6 @@
 import React from 'react';
 import { DeveloperProfile } from '../types.ts';
-import { Globe, Briefcase, LayoutDashboard, Cpu, User, ArrowUpRight } from 'lucide-react';
+import { Globe, Briefcase, LayoutDashboard, Cpu, User, ArrowUpRight, Palette, Clapperboard, Megaphone } from 'lucide-react';
 
 interface AboutSectionProps {
   profile: DeveloperProfile;
@@ -11,6 +11,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile, onOpenResum
   const renderFocusIcon = (iconName: string, isDark: boolean) => {
     const iconClass = isDark ? "w-5 h-5 text-white" : "w-5 h-5 text-slate-800";
     switch (iconName) {
+      case 'palette':
+        return <Palette className={iconClass} />;
+      case 'video':
+        return <Clapperboard className={iconClass} />;
+      case 'megaphone':
+        return <Megaphone className={iconClass} />;
       case 'globe':
         return <Globe className={iconClass} />;
       case 'briefcase':
@@ -42,9 +48,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile, onOpenResum
 
             {/* Heading */}
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight font-display">
-              Engineering reliable, modern{' '}
+              Creative work and software that{' '}
               <span className="text-slate-900 relative inline-block">
-                web software
+                people remember
                 <span className="absolute bottom-1 left-0 right-0 h-2 bg-indigo-100 -z-10 rounded-sm" />
               </span>
             </h2>
