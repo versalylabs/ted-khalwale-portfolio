@@ -155,7 +155,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
       onClick={onClose}
     >
       <div 
-        className="relative w-full max-w-xl rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden my-8 text-slate-800"
+        className="relative w-full max-w-xl rounded-2xl border border-ink bg-white shadow-2xl overflow-hidden my-8 text-slate-800"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
@@ -197,7 +197,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
                     setFormState({ name: '', email: '', projectType: 'Business Management System', message: '' });
                     onClose();
                   }}
-                  className="px-6 py-2.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-full shadow-sm cursor-pointer"
+                  className="btn-tag px-6 py-2.5 text-white bg-slate-900 hover:bg-tag shadow-sm cursor-pointer"
                 >
                   Close Window
                 </button>
@@ -207,7 +207,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
                     setStatus('idle');
                     setFormState({ name: '', email: '', projectType: 'Business Management System', message: '' });
                   }}
-                  className="px-4 py-2.5 text-xs font-semibold text-slate-700 hover:text-slate-900 rounded-full border border-slate-300 hover:bg-slate-50 cursor-pointer"
+                  className="btn-tag px-4 py-2.5 text-slate-700 hover:text-slate-900 border border-slate-300 hover:bg-slate-50 cursor-pointer"
                 >
                   Send Another Inquiry
                 </button>
@@ -339,7 +339,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
                     type="button"
                     onClick={onClose}
                     disabled={status === 'submitting'}
-                    className="px-4 py-2.5 text-xs font-medium text-slate-600 hover:text-slate-900 rounded-full border border-slate-200 hover:bg-slate-50 transition-colors cursor-pointer"
+                    className="btn-tag px-4 py-2.5 text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50 transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -347,7 +347,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
                   <button
                     type="submit"
                     disabled={status === 'submitting'}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-full shadow-sm transition-all cursor-pointer disabled:opacity-50"
+                    className="btn-tag whitespace-nowrap inline-flex items-center justify-center gap-2 px-6 py-2.5 text-white bg-slate-900 hover:bg-tag shadow-sm transition-all cursor-pointer disabled:opacity-50"
                   >
                     {status === 'submitting' ? (
                       <>

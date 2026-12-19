@@ -1,44 +1,31 @@
 import React from 'react';
 
-export const CreativeMarquee: React.FC = () => {
-  const marqueeItems = [
-    'TED KHALWALE',
-    'BRAND & SOCIAL CONTENT',
-    'POSTER DESIGN',
-    'VIDEO EDITING',
-    'MARKETING',
-    'WEBSITES & WEB APPS',
-    'BUSINESS SOFTWARE',
-    'MAKING THINGS PEOPLE REMEMBER',
-  ];
+const items = [
+  'Ted Khalwale',
+  'Brand & Social Content',
+  'Poster Design',
+  'Video Editing',
+  'Marketing',
+  'Websites & Web Apps',
+  'Business Software',
+  'Making Things People Remember',
+];
 
-  return (
-    <div className="relative w-full py-3.5 overflow-hidden border-y border-slate-200/80 bg-slate-100/60 backdrop-blur-sm">
-      {/* Edge gradient fade masks */}
-      <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-[#fafafc] to-transparent z-10" />
-      <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-[#fafafc] to-transparent z-10" />
-
-      <div className="animate-marquee flex items-center gap-8 whitespace-nowrap">
-        {/* Loop set 1 */}
-        {marqueeItems.map((item, idx) => (
-          <div key={`m1-${idx}`} className="flex items-center gap-8">
-            <span className="text-xs font-bold tracking-widest uppercase text-slate-700 hover:text-slate-950 transition-colors">
-              {item}
-            </span>
-            <span className="text-indigo-600 text-xs">✦</span>
-          </div>
-        ))}
-
-        {/* Loop set 2 */}
-        {marqueeItems.map((item, idx) => (
-          <div key={`m2-${idx}`} className="flex items-center gap-8">
-            <span className="text-xs font-bold tracking-widest uppercase text-slate-700 hover:text-slate-950 transition-colors">
-              {item}
-            </span>
-            <span className="text-indigo-600 text-xs">✦</span>
+export const CreativeMarquee: React.FC = () => (
+  <div className="relative w-full overflow-hidden py-6">
+    <div className="-rotate-1 scale-[1.02] bg-ink text-cream py-3">
+      <div className="animate-marquee items-center whitespace-nowrap">
+        {[0, 1].map((loop) => (
+          <div key={loop} className="flex items-center" aria-hidden={loop === 1}>
+            {items.map((item) => (
+              <span key={item} className="flex items-center font-display text-2xl">
+                <span className="px-6">{item}</span>
+                <span className="text-tag">✗</span>
+              </span>
+            ))}
           </div>
         ))}
       </div>
     </div>
-  );
-};
+  </div>
+);

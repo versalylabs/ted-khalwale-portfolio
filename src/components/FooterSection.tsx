@@ -25,7 +25,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
   ];
 
   return (
-    <footer id="contact" className="pt-16 pb-12 bg-white text-slate-700 border-t border-slate-200/80">
+    <footer id="contact" className="pt-16 pb-12 text-slate-700">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Contact Banner Card */}
@@ -35,12 +35,12 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
             
             {/* Column 1: LET'S WORK TOGETHER */}
             <div className="lg:col-span-4 space-y-4">
-              <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase text-emerald-400 bg-emerald-950/60 border border-emerald-500/30">
+              <span className="inline-flex items-center px-3.5 py-1.5 text-[11px] font-semibold tracking-wider uppercase text-emerald-400 bg-emerald-950/60 border border-emerald-500/30">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse mr-2" />
                 LET'S WORK TOGETHER
               </span>
 
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight font-display">
+              <h3 className="font-display misprint text-5xl leading-[1.1]">
                 Have a project or web system to build?
               </h3>
 
@@ -51,7 +51,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
               <div className="pt-2">
                 <button
                   onClick={onOpenContact}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-xs sm:text-sm font-semibold text-slate-900 bg-white hover:bg-slate-100 rounded-full shadow-md transition-all cursor-pointer"
+                  className="btn-tag inline-flex items-center gap-2 px-6 py-3 text-slate-900 bg-white hover:bg-slate-100 shadow-md transition-all cursor-pointer"
                 >
                   <span>Start a Conversation</span>
                   <ArrowUpRight className="w-4 h-4 text-slate-900" />
@@ -178,11 +178,9 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
             © {new Date().getFullYear()} {profile.name} — Creative Designer, Video Editor & Developer.
           </div>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-2 text-slate-500 font-mono text-[11px]">
-            <span>Design</span>
+            <a href="#products" className="hover:text-indigo-600">All products</a>
             <span aria-hidden="true">·</span>
-            <span>Video</span>
-            <span aria-hidden="true">·</span>
-            <span>Software</span>
+            <a href="#blog" className="hover:text-indigo-600">Blog</a>
             {onOpenAdmin && (
               <>
                 <span aria-hidden="true" className="hidden sm:inline">·</span>

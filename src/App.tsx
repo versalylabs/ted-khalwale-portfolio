@@ -17,7 +17,7 @@ import { ProjectsGrid } from './components/ProjectsGrid.tsx';
 import { ArticlesSection } from './components/ArticlesSection.tsx';
 import { StratenSection } from './components/StratenSection.tsx';
 import { FooterSection } from './components/FooterSection.tsx';
-import { LiquidBackground } from './components/LiquidBackground.tsx';
+import { VillageBackground } from './components/VillageBackground.tsx';
 import { CreativeMarquee } from './components/CreativeMarquee.tsx';
 
 // Code-split secondary views & modals for maximum initial load performance
@@ -133,7 +133,7 @@ export default function App() {
   useEffect(() => {
     const handleScroll = () => {
       if (currentView !== 'home') return;
-      const sections = ['home', 'about', 'skills', 'projects', 'blog', 'contact'];
+      const sections = ['home', 'about', 'skills', 'straten', 'projects', 'blog', 'contact'];
       const scrollY = window.scrollY;
 
       // If scrolled near the bottom of the page, highlight 'contact'
@@ -198,9 +198,8 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#fafafc] text-slate-900 flex flex-col font-sans selection:bg-slate-900 selection:text-white overflow-x-hidden">
-      {/* Interactive Liquid Caustic Aurora Background */}
-      <LiquidBackground />
+    <div className="relative isolate min-h-screen bg-cream text-ink flex flex-col font-sans selection:bg-tag selection:text-cream overflow-x-clip">
+      <VillageBackground />
 
       {/* Primary Header */}
       <Navbar
@@ -215,7 +214,7 @@ export default function App() {
       {/* Main Sections: Home View or Products Catalog */}
       <main className="flex-1">
         {currentView === 'products' ? (
-          <React.Suspense fallback={<div className="min-h-screen bg-[#fafafc]" />}>
+          <React.Suspense fallback={<div className="min-h-screen" />}>
             <ProductsPage
               projects={projects}
               onSelectProject={(p) => setSelectedProject(p)}
@@ -228,7 +227,7 @@ export default function App() {
             {/* Hero Section */}
             <Hero
               profile={profile}
-              onViewWork={() => handleNavigate('projects')}
+              onViewWork={() => handleNavigate('work')}
               onOpenResume={() => setResumeOpen(true)}
             />
 

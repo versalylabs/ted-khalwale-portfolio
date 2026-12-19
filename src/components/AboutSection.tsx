@@ -1,6 +1,6 @@
 import React from 'react';
 import { DeveloperProfile } from '../types.ts';
-import { Globe, Briefcase, LayoutDashboard, Cpu, User, ArrowUpRight, Palette, Clapperboard, Megaphone } from 'lucide-react';
+import { Globe, Briefcase, LayoutDashboard, Cpu, Palette, Clapperboard, Megaphone } from 'lucide-react';
 
 interface AboutSectionProps {
   profile: DeveloperProfile;
@@ -30,7 +30,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile, onOpenResum
   };
 
   return (
-    <section id="about" className="py-20 border-b border-slate-200/80 bg-white">
+    <section id="about" className="py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -38,21 +38,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile, onOpenResum
           {/* Left Column: Pill, Heading, Narrative & Resume Button */}
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
             
-            {/* Pill: ABOUT ME */}
-            <div>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase text-slate-700 bg-slate-100 border border-slate-200 shadow-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
-                <span>ABOUT TED KHALWALE</span>
-              </span>
-            </div>
 
             {/* Heading */}
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight font-display">
+            <h2 className="font-display graffiti-heading text-5xl sm:text-6xl leading-[1.1]">
               Creative work and software that{' '}
-              <span className="text-slate-900 relative inline-block">
-                people remember
-                <span className="absolute bottom-1 left-0 right-0 h-2 bg-indigo-100 -z-10 rounded-sm" />
-              </span>
+              <span className="text-tag">people remember</span>
             </h2>
 
             {/* Narrative description */}
@@ -63,10 +53,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile, onOpenResum
             <div className="pt-2 flex flex-wrap gap-4">
               <button
                 onClick={onOpenResume}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-slate-800 bg-white hover:bg-slate-50 rounded-full border border-slate-300 hover:border-slate-400 transition-all shadow-sm active:scale-[0.98] cursor-pointer"
+                className="btn-tag px-6 py-3 text-tag border border-ink hover:bg-ink hover:text-cream transition-colors cursor-pointer"
               >
-                <span>View Full Curriculum Vitae</span>
-                <User className="w-4 h-4 text-slate-600" />
+                View Full Curriculum Vitae
               </button>
             </div>
 
@@ -96,10 +85,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile, onOpenResum
                 return (
                   <div 
                     key={area.id}
-                    className={`rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group ${
+                    className={`card-ink p-6 flex flex-col justify-between group ${
                       isDark
-                        ? 'bg-slate-900 text-white border border-slate-800 shadow-xl hover:shadow-2xl hover:-translate-y-1'
-                        : 'bg-white text-slate-900 border border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.03)] hover:shadow-[0_12px_30px_rgba(15,23,42,0.08)] hover:border-slate-300 hover:-translate-y-1'
+                        ? '!bg-ink text-white'
+                        : 'text-slate-900'
                     }`}
                   >
                     <div className="space-y-4">
@@ -119,7 +108,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile, onOpenResum
                       </div>
 
                       <div>
-                        <h3 className={`text-base font-bold transition-colors ${
+                        <h3 className={`font-display text-3xl transition-colors ${
                           isDark ? 'text-white' : 'text-slate-900 group-hover:text-indigo-600'
                         }`}>
                           {area.title}
@@ -131,7 +120,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile, onOpenResum
                         </div>
                       </div>
 
-                      <p className={`text-xs leading-relaxed ${
+                      <p className={`text-sm leading-relaxed ${
                         isDark ? 'text-slate-300' : 'text-slate-600'
                       }`}>
                         {area.description}

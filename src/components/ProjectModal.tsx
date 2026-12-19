@@ -67,7 +67,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
       onClick={onClose}
     >
       <div 
-        className="relative w-full max-w-4xl rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden my-6 max-h-[92vh] flex flex-col"
+        className="relative w-full max-w-4xl rounded-2xl border border-ink bg-white shadow-2xl overflow-hidden my-6 max-h-[92vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
@@ -77,7 +77,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               Project #{project.orderNumber}
             </span>
             <span className="text-slate-300">·</span>
-            <span className="text-xs font-mono text-emerald-700 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200">
+            <span className="text-xs font-mono text-emerald-700 px-2 py-0.5 bg-emerald-50 border border-emerald-200">
               {project.status || 'Completed'}
             </span>
             <span className="hidden sm:inline-block text-slate-300">·</span>
@@ -126,7 +126,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           
           {/* Title Area */}
           <div>
-            <h2 id="project-modal-title" className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
+            <h2 id="project-modal-title" className="text-4xl sm:text-5xl text-slate-900 font-display">
               {project.title}
             </h2>
             <p className="text-base text-indigo-600 mt-1 font-medium leading-relaxed">
@@ -177,7 +177,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                     className="w-full h-auto max-h-[440px] object-cover transition-transform duration-300 group-hover/zoom:scale-[1.01]"
                     loading="lazy"
                   />
-                  <div className="absolute bottom-3 right-3 opacity-0 group-hover/zoom:opacity-100 transition-opacity bg-slate-900/80 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-medium text-white flex items-center gap-1.5 shadow-lg">
+                  <div className="absolute bottom-3 right-3 opacity-0 group-hover/zoom:opacity-100 transition-opacity bg-slate-900/80 backdrop-blur-md px-3 py-1 text-[11px] font-medium text-white flex items-center gap-1.5 shadow-lg">
                     <ZoomIn className="w-3.5 h-3.5 text-white" />
                     <span>Click to view full size</span>
                   </div>
@@ -312,7 +312,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-full shadow-sm"
+                className="btn-tag inline-flex items-center gap-2 px-4 py-2 text-white bg-slate-900 hover:bg-tag shadow-sm"
               >
                 <span>Live Preview</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -320,7 +320,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             )}
             <button
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 rounded-full border border-slate-300 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="btn-tag px-4 py-2 text-slate-700 hover:text-slate-900 border border-slate-300 hover:bg-slate-100 transition-colors cursor-pointer"
             >
               Close
             </button>

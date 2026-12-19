@@ -74,13 +74,13 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen pt-8 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10 animate-fade-in bg-[#fafafc]">
+    <div className="min-h-screen pt-8 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto animate-fade-in">
       
       {/* Top Breadcrumb & Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-200">
         <button
           onClick={onBackToHome}
-          className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 transition-all shadow-sm group cursor-pointer"
+          className="btn-tag inline-flex items-center gap-2.5 px-4 py-2 text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 transition-all shadow-sm group cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4 text-slate-500 group-hover:-translate-x-1 transition-transform" />
           <span>Back to Portfolio</span>
@@ -92,7 +92,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           </span>
           <button
             onClick={onOpenContact}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 shadow-sm cursor-pointer"
+            className="btn-tag inline-flex items-center gap-2 px-4 py-2 text-white bg-slate-900 hover:bg-tag shadow-sm cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5 text-indigo-300" />
             <span>Discuss a Project</span>
@@ -102,13 +102,8 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
       {/* Page Header */}
       <div className="mb-12 space-y-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-slate-700 bg-white border border-slate-200 shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>PROJECT CATALOG & ARCHITECTURE HIGHLIGHTS</span>
-        </div>
-
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12] font-display">
-          Shipped Projects & Systems
+        <h1 className="font-display graffiti-heading text-5xl sm:text-7xl">
+          Shipped Projects & <span className="text-tag">Systems</span>
         </h1>
 
         <p className="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
@@ -206,14 +201,14 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer ${
                   isActive
                     ? 'bg-slate-900 text-white shadow-sm'
                     : 'bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200'
                 }`}
               >
                 <span>{cat.label}</span>
-                <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
+                <span className={`text-[10px] font-mono px-1.5 py-0.2 ${
                   isActive ? 'bg-white/20 text-white' : 'bg-white text-slate-600'
                 }`}>
                   {count}
@@ -231,7 +226,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             <div
               key={project.id}
               onClick={() => onSelectProject(project)}
-              className="group cursor-pointer p-6 flex flex-col justify-between rounded-2xl bg-white border border-slate-200/90 shadow-[0_4px_25px_rgba(15,23,42,0.03)] hover:shadow-[0_16px_36px_rgba(15,23,42,0.08)] hover:border-slate-300 transition-all duration-300 hover:-translate-y-1 relative"
+              className="group cursor-pointer card-ink p-6 flex flex-col justify-between relative"
             >
               <div>
                 
@@ -241,7 +236,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                     {project.orderNumber}
                   </span>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] text-emerald-700 font-mono px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200">
+                    <span className="text-[10px] text-emerald-700 font-mono px-2 py-0.5 bg-emerald-50 border border-emerald-200">
                       {project.status || 'Active'}
                     </span>
                     <span className="text-[10px] text-slate-600 uppercase font-mono px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-200">
@@ -283,7 +278,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 </div>
 
                 {/* Title */}
-                <h2 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors font-sans">
+                <h2 className="font-display text-3xl text-slate-900 group-hover:text-indigo-600 transition-colors font-sans">
                   {project.title}
                 </h2>
 
@@ -313,13 +308,13 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                   {project.technologies.slice(0, 4).map((tech) => (
                     <span 
                       key={tech} 
-                      className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200"
+                      className="text-[9px] font-mono px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-200"
                     >
                       {tech}
                     </span>
                   ))}
                   {project.technologies.length > 4 && (
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 bg-slate-100 text-slate-600 border border-slate-200">
                       +{project.technologies.length - 4}
                     </span>
                   )}
@@ -380,7 +375,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               setSearchQuery('');
               setSelectedCategory('all');
             }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer"
+            className="btn-tag inline-flex items-center gap-2 px-4 py-2 text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer"
           >
             <span>Reset All Filters</span>
           </button>
@@ -393,7 +388,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           <div className="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center mx-auto border border-white/15">
             <Rocket className="w-5 h-5" />
           </div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-display">
+          <h3 className="text-4xl sm:text-5xl text-white font-display">
             Need a custom business system or modern website?
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -402,14 +397,14 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={onOpenContact}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-slate-900 bg-white hover:bg-slate-100 shadow-xl cursor-pointer"
+              className="btn-tag inline-flex items-center gap-2 px-6 py-3 text-slate-900 bg-white hover:bg-slate-100 shadow-xl cursor-pointer"
             >
               <span>Start a Conversation</span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
             <button
               onClick={onBackToHome}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-semibold text-slate-300 hover:text-white border border-white/20 hover:border-white/40 cursor-pointer"
+              className="btn-tag inline-flex items-center gap-2 px-5 py-3 text-slate-300 hover:text-white border border-white/20 hover:border-white/40 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Portfolio</span>

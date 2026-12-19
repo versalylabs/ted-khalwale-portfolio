@@ -31,7 +31,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ profile, experience, s
       onClick={onClose}
     >
       <div 
-        className="relative w-full max-w-4xl rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden my-4 max-h-[92vh] flex flex-col print:max-w-none print:max-h-none print:rounded-none print:border-none print:shadow-none print:my-0 print:bg-white print:overflow-visible"
+        className="relative w-full max-w-4xl rounded-2xl border border-ink bg-white shadow-2xl overflow-hidden my-4 max-h-[92vh] flex flex-col print:max-w-none print:max-h-none print:rounded-none print:border-none print:shadow-none print:my-0 print:bg-white print:overflow-visible"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Controls Bar */}
@@ -45,7 +45,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ profile, experience, s
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-full hover:bg-slate-50 transition-colors cursor-pointer shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer shadow-sm"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print / Save as PDF</span>
@@ -70,7 +70,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ profile, experience, s
                 <img 
                   src={profile.photoUrl} 
                   alt={profile.name} 
-                  className="w-16 h-16 rounded-2xl object-cover object-top border border-slate-300 shadow-sm shrink-0" 
+                  className="w-16 h-16 rounded-2xl object-cover object-[50%_22%] border border-slate-300 shadow-sm shrink-0" 
                 />
               )}
               <div>
@@ -81,7 +81,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ profile, experience, s
                   {profile.title} · {profile.specialty}
                 </div>
                 <p className="text-xs text-slate-600 mt-2 max-w-xl leading-relaxed">
-                  {profile.bio}
+                  {profile.aboutDescription}
                 </p>
               </div>
             </div>

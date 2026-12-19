@@ -79,14 +79,9 @@ export const Coverflow: React.FC<CoverflowProps> = ({ items, ratio = 4 / 5, fit 
             step(dx < 0 ? 1 : -1);
           }
         }}
-        className="relative overflow-hidden rounded-[2rem] bg-[#053048] outline-none focus-visible:ring-2 focus-visible:ring-[#E8BAB1] py-10 sm:py-14"
+        className="relative overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-tag py-6 sm:py-8"
         style={{ ['--cw' as string]: cw, touchAction: 'pan-y' }}
       >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-60"
-          style={{ background: 'radial-gradient(60% 55% at 50% 45%, rgba(232,186,177,0.28), transparent 70%)' }}
-        />
         <div
           className="relative mx-auto"
           style={{ height: `calc(var(--cw) / ${ratio})`, perspective: '1300px', transformStyle: 'preserve-3d' }}
@@ -106,7 +101,7 @@ export const Coverflow: React.FC<CoverflowProps> = ({ items, ratio = 4 / 5, fit 
                   if (!isActive) return step(d);
                   if (it.type === 'image') onOpen?.(it);
                 }}
-                className={`absolute left-1/2 top-0 rounded-2xl overflow-hidden bg-black shadow-2xl ring-1 ring-white/20 ${
+                className={`absolute left-1/2 top-0 rounded-2xl overflow-hidden bg-black shadow-2xl ring-1 ring-ink ${
                   isActive && it.type === 'image' ? 'cursor-zoom-in' : !isActive ? 'cursor-pointer' : ''
                 } ${reduceMotion() ? '' : 'transition-all duration-700 ease-[cubic-bezier(.22,.8,.2,1)]'}`}
                 style={{
@@ -114,8 +109,8 @@ export const Coverflow: React.FC<CoverflowProps> = ({ items, ratio = 4 / 5, fit 
                   aspectRatio: String(ratio),
                   marginLeft: 'calc(var(--cw) / -2)',
                   transform: `translateX(calc(var(--cw) * ${0.64 * d})) translateZ(${-a * 140}px) rotateY(${-d * 30}deg) scale(${1 - a * 0.06})`,
-                  opacity: a > 2 ? 0 : 1 - a * 0.22,
-                  filter: isActive ? 'none' : 'brightness(0.65)',
+                  opacity: a > 2 ? 0 : 1,
+                  filter: isActive ? 'none' : 'brightness(0.75)',
                   zIndex: 10 - a,
                   pointerEvents: a > 2 ? 'none' : 'auto',
                 }}
@@ -137,7 +132,7 @@ export const Coverflow: React.FC<CoverflowProps> = ({ items, ratio = 4 / 5, fit 
                     draggable={false}
                     loading="lazy"
                     decoding="async"
-                    className={`w-full h-full ${fit === 'cover' ? 'object-cover' : 'object-contain bg-[#0a3f5c]'}`}
+                    className={`w-full h-full ${fit === 'cover' ? 'object-cover' : 'object-contain bg-white'}`}
                   />
                 )}
                 {it.type === 'video' && !isActive && (
@@ -148,20 +143,20 @@ export const Coverflow: React.FC<CoverflowProps> = ({ items, ratio = 4 / 5, fit 
           })}
         </div>
 
-        <div className="relative mt-8 flex items-center justify-center gap-5 text-white">
+        <div className="relative mt-8 flex items-center justify-center gap-5 text-ink">
           <button
             type="button"
             aria-label="Previous"
             onClick={() => step(-1)}
-            className="w-11 h-11 rounded-full border border-white/30 hover:bg-white/10 transition-colors text-lg cursor-pointer"
+            className="w-11 h-11 border border-ink hover:bg-tag hover:border-tag hover:text-cream transition-colors text-lg cursor-pointer"
           >
             ←
           </button>
           <div className="min-w-[8rem] text-center">
-            <div className="text-xs font-mono tracking-widest text-[#E8BAB1]">
+            <div className="text-xs font-mono tracking-widest text-indigo-600">
               {String(index + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
             </div>
-            <div className="mt-1 text-sm text-white/85 max-w-[16rem] mx-auto" aria-live="polite">
+            <div className="mt-1 text-sm max-w-[16rem] mx-auto" aria-live="polite">
               {active.title}
             </div>
           </div>
@@ -169,7 +164,7 @@ export const Coverflow: React.FC<CoverflowProps> = ({ items, ratio = 4 / 5, fit 
             type="button"
             aria-label="Next"
             onClick={() => step(1)}
-            className="w-11 h-11 rounded-full border border-white/30 hover:bg-white/10 transition-colors text-lg cursor-pointer"
+            className="w-11 h-11 border border-ink hover:bg-tag hover:border-tag hover:text-cream transition-colors text-lg cursor-pointer"
           >
             →
           </button>
@@ -185,7 +180,7 @@ export const Coverflow: React.FC<CoverflowProps> = ({ items, ratio = 4 / 5, fit 
                 setTouched(true);
                 go(i);
               }}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${i === index ? 'w-6 bg-[#E8BAB1]' : 'w-1.5 bg-white/30'}`}
+              className={`h-1.5 rounded-full transition-all cursor-pointer ${i === index ? 'w-6 bg-tag' : 'w-1.5 bg-ink/40'}`}
             />
           ))}
         </div>
@@ -213,14 +208,14 @@ export const QuoteSlider: React.FC<{ quotes: Quote[] }> = ({ quotes }) => {
 
   return (
     <div
-      className="relative rounded-[2rem] bg-white border border-slate-200 px-6 sm:px-14 py-10 sm:py-14 overflow-hidden"
+      className="relative rounded-none bg-white border border-ink px-6 sm:px-14 py-10 sm:py-14 overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       role="region"
       aria-roledescription="carousel"
       aria-label="Client testimonials"
     >
-      <span aria-hidden className="absolute -top-4 left-6 sm:left-10 text-[9rem] leading-none font-display text-[#E8BAB1]/60 select-none">
+      <span aria-hidden className="absolute -top-4 left-6 sm:left-10 text-[9rem] leading-none font-display text-blush/60 select-none">
         “
       </span>
       <div className="relative grid">
@@ -232,7 +227,7 @@ export const QuoteSlider: React.FC<{ quotes: Quote[] }> = ({ quotes }) => {
               k === i ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'
             }`}
           >
-            <blockquote className="text-xl sm:text-2xl font-display font-semibold text-[#053048] leading-snug">{q.quote}</blockquote>
+            <blockquote className="text-xl sm:text-2xl text-ink leading-snug">{q.quote}</blockquote>
             <figcaption className="mt-6 text-sm font-semibold text-slate-800">
               {q.name}
               {q.business && <span className="font-normal text-slate-500"> · {q.business}</span>}
@@ -247,7 +242,7 @@ export const QuoteSlider: React.FC<{ quotes: Quote[] }> = ({ quotes }) => {
             type="button"
             aria-label={`Show testimonial ${k + 1}`}
             onClick={() => setI(k)}
-            className={`h-1.5 rounded-full transition-all cursor-pointer ${k === i ? 'w-8 bg-[#053048]' : 'w-2 bg-slate-300'}`}
+            className={`h-1.5 rounded-full transition-all cursor-pointer ${k === i ? 'w-8 bg-ink' : 'w-2 bg-slate-300'}`}
           />
         ))}
       </div>

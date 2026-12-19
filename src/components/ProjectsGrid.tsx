@@ -38,17 +38,13 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
   };
 
   return (
-    <section id="projects" className="py-20 border-b border-slate-200/80 bg-white">
+    <section id="projects" className="py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center mb-16">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase text-slate-700 bg-slate-100 border border-slate-200 shadow-sm mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
-            <span>SELECTED WORKS</span>
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight font-display">
-            Featured Projects & Systems
+          <h2 className="font-display graffiti-heading text-5xl sm:text-7xl">
+            Projects & <span className="text-tag">Systems</span>
           </h2>
           <p className="text-sm text-slate-600 mt-2 max-w-2xl mx-auto leading-relaxed">
             Business management systems and web apps I build through VersalyLabs, from laundries and restaurants to dairy farms and sales teams.
@@ -61,7 +57,7 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
             <div
               key={project.id}
               onClick={() => onSelectProject(project)}
-              className="group cursor-pointer p-6 flex flex-col justify-between rounded-2xl bg-white border border-slate-200/90 shadow-[0_4px_25px_rgba(15,23,42,0.03)] hover:shadow-[0_16px_36px_rgba(15,23,42,0.08)] hover:border-slate-300 transition-all duration-300 hover:-translate-y-1 relative"
+              className="group cursor-pointer card-ink p-6 flex flex-col justify-between relative"
             >
               <div>
                 
@@ -71,7 +67,7 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
                     {project.orderNumber}
                   </span>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] text-emerald-700 font-mono px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200">
+                    <span className="text-[10px] text-emerald-700 font-mono px-2 py-0.5 bg-emerald-50 border border-emerald-200">
                       {project.status || 'Active'}
                     </span>
                     <span className="text-[10px] text-slate-600 uppercase font-mono px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200">
@@ -114,7 +110,7 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
                 </div>
 
                 {/* Project Title */}
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                <h3 className="font-display text-3xl text-slate-900 group-hover:text-indigo-600 transition-colors">
                   {project.title}
                 </h3>
 
@@ -133,13 +129,13 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
                   {project.technologies.slice(0, 3).map((tech) => (
                     <span 
                       key={tech} 
-                      className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200"
+                      className="text-[9px] font-mono px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-200"
                     >
                       {tech}
                     </span>
                   ))}
                   {project.technologies.length > 3 && (
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 bg-slate-100 text-slate-600 border border-slate-200">
                       +{project.technologies.length - 3}
                     </span>
                   )}
@@ -204,7 +200,7 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
           <div className="flex flex-col items-center justify-center mt-12 pt-4">
             <button
               onClick={onExploreMore}
-              className="group inline-flex items-center gap-3.5 px-8 py-3.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+              className="btn-tag group inline-flex items-center gap-3.5 px-8 py-3.5 bg-slate-900 hover:bg-tag text-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
             >
               <Layers className="w-4 h-4 text-slate-300" />
               <span className="text-sm font-semibold">Explore All Products & Projects</span>

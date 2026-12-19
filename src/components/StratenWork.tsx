@@ -103,8 +103,10 @@ export const StratenWork: React.FC = () => {
   }, [open]);
 
   return (
-    <div className="max-w-6xl mx-auto mt-16">
-      <h3 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900">Work I've done with Straten</h3>
+    <div id="work" className="max-w-6xl mx-auto mt-20 scroll-mt-24">
+      <h3 className="font-display graffiti-heading text-5xl sm:text-6xl">
+        Work I've done <span className="text-tag">with Straten</span>
+      </h3>
       <p className="mt-2 text-slate-600 max-w-2xl">
         Social content, property videos and design work. Pieces marked as concept or sample work are my own projects;
         client work is shown with permission.
@@ -114,13 +116,13 @@ export const StratenWork: React.FC = () => {
         <QuoteSlider quotes={testimonials} />
       </div>
 
-      <h4 className="mt-14 text-lg font-bold text-slate-900">Video</h4>
+      <h4 className="mt-14 font-display text-4xl">Video</h4>
       <p className="mt-1 text-sm text-slate-600">Property walkthroughs and promos. Swipe, or use the arrows, then press play on the centre video.</p>
       <div className="mt-4">
         <Coverflow items={videoItems} ratio={9 / 16} />
       </div>
 
-      <h4 className="mt-14 text-lg font-bold text-slate-900">Posts &amp; posters</h4>
+      <h4 className="mt-14 font-display text-4xl">Posts &amp; posters</h4>
       <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Work categories">
         {groups.map((g, k) => (
           <button
@@ -129,8 +131,8 @@ export const StratenWork: React.FC = () => {
             role="tab"
             aria-selected={k === tab}
             onClick={() => setTab(k)}
-            className={`px-4 py-2 rounded-full text-sm font-semibold border transition-colors cursor-pointer ${
-              k === tab ? 'bg-[#053048] text-white border-[#053048]' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-500'
+            className={`btn-tag px-4 py-2 border transition-colors cursor-pointer ${
+              k === tab ? 'bg-ink text-white border-ink' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-500'
             }`}
           >
             {g.tab}
@@ -139,7 +141,7 @@ export const StratenWork: React.FC = () => {
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <span className="text-sm font-semibold text-slate-900">{group.title}</span>
-        <span className="text-[10px] font-semibold uppercase tracking-wide bg-[#E8BAB1] text-[#053048] px-2 py-1 rounded-full">
+        <span className="text-[10px] font-semibold uppercase tracking-wide bg-blush text-ink px-2 py-1">
           {group.badge}
         </span>
       </div>
@@ -152,7 +154,7 @@ export const StratenWork: React.FC = () => {
         href="https://uk.pinterest.com/tedkhalwale/"
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-block mt-8 text-sm font-semibold text-[#053048] underline underline-offset-4"
+        className="inline-block mt-8 text-sm font-semibold text-ink underline underline-offset-4"
       >
         See more on Pinterest
       </a>
