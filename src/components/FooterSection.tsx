@@ -18,10 +18,10 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
   };
 
   const principles = [
-    "Designs and edits that stay consistent from the first post to the last",
-    "Direct communication, transparent milestones & on-schedule delivery",
-    "Mobile-first work tested across phone, tablet & desktop",
-    "Clear scope and deliverables, no surprises"
+    "One consistent look, from the first post to the last",
+    "You talk to me directly and always know where things stand",
+    "Made for the phone first, because that's where people will see it",
+    "We agree what you're getting before I start"
   ];
 
   return (
@@ -41,11 +41,11 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
               </span>
 
               <h3 className="font-display misprint text-5xl leading-[1.1]">
-                Have a project or web system to build?
+                Got something you want made?
               </h3>
 
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                I'm open to discuss new web projects, business management systems, and contract development engagements. Let's build software that drives real results.
+                Posts, posters, a video, a month of content, or the website behind it all. Tell me what you have in mind, even if it's still rough.
               </p>
 
               <div className="pt-2">
@@ -59,11 +59,11 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
               </div>
             </div>
 
-            {/* Column 2: Authentic Development Commitments & Principles */}
+            {/* Column 2: How I work */}
             <div className="lg:col-span-4 rounded-2xl bg-white/[0.04] border border-white/10 p-6 space-y-3.5">
               <div className="flex items-center justify-between pb-1 border-b border-white/[0.08]">
                 <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest font-mono">
-                  DEVELOPMENT PRINCIPLES
+                  HOW I WORK
                 </span>
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
               </div>
@@ -85,7 +85,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
             {/* Column 3: FOLLOW ME & DIRECT CONTACT */}
             <div className="lg:col-span-4 space-y-4">
               <div className="text-[11px] font-bold text-slate-400 uppercase tracking-widest font-mono">
-                CONNECT & VERIFIED CHANNELS
+                FIND ME HERE
               </div>
 
               {/* Social Icon Buttons */}
@@ -178,7 +178,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
             © {new Date().getFullYear()} {profile.name} — Creative Designer, Video Editor & Developer.
           </div>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-2 text-slate-500 font-mono text-[11px]">
-            <a href="#products" className="hover:text-indigo-600">All products</a>
+            <a href="#products" className="hover:text-indigo-600">Things I've made</a>
             <span aria-hidden="true">·</span>
             <a href="#blog" className="hover:text-indigo-600">Blog</a>
             {onOpenAdmin && (

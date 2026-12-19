@@ -140,10 +140,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 font-mono flex items-center gap-2">
                   <ImageIcon className="w-4 h-4 text-slate-700" />
-                  <span>Visual Interface Preview</span>
+                  <span>What it looks like</span>
                 </span>
                 <span className="text-[11px] text-slate-400 font-mono">
-                  {allImages.length} {allImages.length === 1 ? 'image' : 'images'} available
+                  {allImages.length} {allImages.length === 1 ? 'image' : 'images'}
                 </span>
               </div>
 
@@ -156,7 +156,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
                   </div>
                   <span className="text-[11px] text-slate-500 truncate max-w-xs font-mono">
-                    {project.title.toLowerCase().replace(/[^a-z0-9]/g, '-')}.app
+                    {project.title.split(' — ')[0]}
                   </span>
                   <button
                     onClick={() => setZoomedImage(activePreviewImage || allImages[0])}
@@ -233,7 +233,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
               <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-widest font-mono">
-                THE SOLUTION
+                WHAT I MADE
               </span>
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 {project.solution}
@@ -245,7 +245,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           {project.keyFeatures && project.keyFeatures.length > 0 && (
             <div className="space-y-3">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 font-mono">
-                Key Features & Engineering Highlights
+                What it does
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {project.keyFeatures.map((feat, fIdx) => (
@@ -284,7 +284,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           {/* Technologies Stack Tags */}
           <div className="space-y-2 pt-2 border-t border-slate-200">
             <span className="text-[11px] font-bold text-slate-500 uppercase tracking-widest font-mono">
-              Technologies Used
+              Made with
             </span>
             <div className="flex flex-wrap gap-2 pt-1">
               {project.technologies.map((tech) => (
@@ -314,7 +314,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 rel="noreferrer"
                 className="btn-tag inline-flex items-center gap-2 px-4 py-2 text-white bg-slate-900 hover:bg-tag shadow-sm"
               >
-                <span>Live Preview</span>
+                <span>See it live</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             )}

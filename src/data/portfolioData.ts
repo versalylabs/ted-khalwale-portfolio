@@ -92,30 +92,30 @@ export const featuredProjects: Project[] = [
   {
     id: "versandry",
     orderNumber: "01",
-    title: "Versandry — Laundry Management System",
+    title: "Versandry — Laundry App",
     category: "business",
-    role: "Founder & Full-Stack Developer, VersalyLabs",
+    role: "Founder, Designer & Developer, VersalyLabs",
     status: "In Development",
-    tagline: "A phone-first app that replaces the laundry shop's paper order book",
+    tagline: "The laundry shop's paper order book, turned into a phone app",
     period: "2026 · Piloting with a Nairobi laundry",
-    summary: "A phone app for laundries that records what came in, who handled it and who has paid, texts the customer at every stage, and lets the owner check the shop from home. It is being piloted with its first Nairobi laundry before it is offered to other shops.",
-    problem: "Laundries run on a paper order book: clothes get swapped or lost, customers' phone numbers go missing, sales are hard to total, and the owner cannot see what happens while she is away.",
-    solution: "Built an offline-capable phone app with photo and seal checks on valuable items, SMS receipts with collection codes, cash and M-Pesa payment records, an end-of-day cash count, and an owner dashboard with an evening summary.",
+    summary: "A phone app for laundries. It remembers what came in, who handled it and who has paid, texts the customer along the way, and lets the owner check on the shop from home. It's being tried out with its first Nairobi laundry before other shops get it.",
+    problem: "Most laundries run on a paper book. Clothes get swapped or lost, phone numbers go missing, the day's sales are hard to add up, and the owner can't see what happens while they're away.",
+    solution: "A phone app that takes photos of valuable items, gives customers a receipt and a collection code, records cash and M-Pesa, and sends the owner a summary every evening. It keeps working when the internet drops.",
     keyFeatures: [
-      "Order intake with photos taken in-app (never from the gallery), numbered seals and piece counts checked on arrival, when ready and on collection",
-      "Random shelf checks that pick five items to compare against their photos",
-      "SMS receipt, ready and collected messages with a collection code the worker cannot see (a stand-in SMS provider runs until the live account is connected)",
-      "Cash and M-Pesa payments, rejecting an M-Pesa code that was already used",
-      "Blind end-of-day cash count: the worker enters the drawer total before seeing what the app expects",
-      "Worker, manager and owner roles with per-person PINs; nothing is ever deleted, only cancelled or corrected with the original kept"
+      "Photos taken on the spot, with numbered seals and a piece count checked when clothes arrive, when they're ready and when they're collected",
+      "Surprise shelf checks: the app picks five items to compare with their photos",
+      "Texts for the receipt, \"it's ready\" and \"collected\" (test messages for now, until the live SMS account is connected)",
+      "Cash and M-Pesa payments, and it spots an M-Pesa code that's already been used",
+      "An honest cash count: the worker enters what's in the drawer before seeing what the app expects",
+      "Everyone has their own PIN, and nothing is ever deleted, only corrected with the original kept"
     ],
     imageUrl: "/projects/versandry.webp",
     screenshots: ["/projects/versandry.webp", "/projects/versandry-board.webp", "/projects/versandry-order.webp", "/projects/versandry-photos.webp", "/projects/versandry-checks.webp", "/projects/versandry-dark.webp"],
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Express", "PostgreSQL", "Neon", "Drizzle", "Zod", "IndexedDB", "Service Worker"],
     measurableResults: [
-      { label: "Order Entry Target", value: "Under 90 Seconds" },
-      { label: "Works Offline", value: "Orders, Photos & Payments" },
-      { label: "Roles", value: "Worker · Manager · Owner" }
+      { label: "Target time to take an order", value: "Under 90 seconds" },
+      { label: "Works offline", value: "Orders, photos & payments" },
+      { label: "Made for", value: "Workers, managers & owners" }
     ],
     caseStudy: {
       challenge: "Shop phones have weak connectivity and are shared between workers, yet every order, photo and payment must be attributable to a person and must never be lost.",
@@ -130,22 +130,22 @@ export const featuredProjects: Project[] = [
   {
     id: "melio-rms",
     orderNumber: "02",
-    title: "Melio — Restaurant Management System",
+    title: "Melio — Restaurant System",
     category: "business",
-    role: "Founder & Full-Stack Developer, VersalyLabs",
+    role: "Founder, Designer & Developer, VersalyLabs",
     status: "In Development",
-    tagline: "POS, kitchen, inventory and online ordering for multi-branch restaurants",
+    tagline: "The till, the kitchen, the stock and online orders, all in one place",
     period: "2026 · Demo live",
-    summary: "A full restaurant platform: an internal operations system for managers, cashiers, waiters and kitchen staff, plus a customer-facing restaurant website with online ordering and table booking. The demo restaurant runs three branches.",
-    problem: "Restaurant owners struggle to see what staff are doing across branches, reconcile cash and M-Pesa, and keep stock, orders and the kitchen in sync.",
-    solution: "Built a multi-tenant system with role-based permissions, a POS with an offline queue, kitchen and inventory modules, reservations, promotions, reports and audit logs, with Kenyan payment flows built in.",
+    summary: "Everything a restaurant needs to run the day, plus a website where customers can order and book a table. The demo restaurant has three branches.",
+    problem: "Owners with more than one branch can't easily see what staff are doing, match the cash and M-Pesa to the sales, or keep the stock, the orders and the kitchen in step.",
+    solution: "One system for managers, cashiers, waiters and the kitchen, with a customer website on the front. Everyone sees what their job needs, and it's built around the way Kenyan restaurants get paid.",
     keyFeatures: [
-      "Multi-tenant, multi-branch structure with 8 roles and 30 granular permission keys, plus manager-PIN approvals for sensitive actions",
-      "POS with an offline queue that syncs orders when the connection returns",
-      "Kitchen display, table sections and combinations, reservations, promotions, shifts and expenses",
-      "M-Pesa STK push, till and statement checks; SMS through Africa's Talking; KRA eTIMS integration with a simulator (not certified)",
-      "Customer website with online ordering, a customer portal and reward points",
-      "Reports, analytics and a full audit log"
+      "Runs several branches, with 8 staff roles and a manager's PIN for sensitive actions",
+      "A till that keeps taking orders offline and catches up when the connection returns",
+      "Kitchen screen, table plans, bookings, promotions, shifts and expenses",
+      "M-Pesa payment prompts and till checks, SMS updates, and KRA eTIMS invoices in test mode (not certified yet)",
+      "A customer website with online ordering, accounts and reward points",
+      "Reports, and a full history of who did what"
     ],
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Express", "Prisma", "PostgreSQL", "Neon", "JWT", "PWA", "M-Pesa Daraja"],
     imageUrl: "/projects/melio.webp",
@@ -153,9 +153,9 @@ export const featuredProjects: Project[] = [
     githubUrl: "https://github.com/TedKhalwale/melio-rms",
     liveUrl: "https://melio-rms.vercel.app",
     measurableResults: [
-      { label: "Database Models", value: "69" },
-      { label: "Roles / Permission Keys", value: "8 / 30" },
-      { label: "Demo Branches", value: "3" }
+      { label: "Staff roles", value: "8" },
+      { label: "Demo branches", value: "3" },
+      { label: "Website for customers", value: "Order & book a table" }
     ],
     caseStudy: {
       challenge: "Keep a large operations product reliable and secure while serving two audiences, restaurant staff and the public, from one codebase and a small hosting budget.",
@@ -170,31 +170,31 @@ export const featuredProjects: Project[] = [
   {
     id: "dukaset",
     orderNumber: "03",
-    title: "Dukaset — Business Tools with a Local Marketplace",
+    title: "Dukaset — Shop Tools & Marketplace",
     category: "saas",
-    role: "Founder & Full-Stack Developer, VersalyLabs",
+    role: "Founder, Designer & Developer, VersalyLabs",
     status: "Active",
-    tagline: "Run your business, get discovered: shop software for Kenyan SMEs with a free storefront built in",
+    tagline: "Run your shop and get found nearby, with a free page for every business",
     period: "2026 · Live",
-    summary: "A business-management platform for Kenyan small businesses whose same data powers a public marketplace. Shops get a free online page; they pay only for the business tools such as the till, stock and reports. Customers search products and services and reach shops on WhatsApp, by phone or by message, with no account needed.",
-    problem: "Management software only helps a shop run its inside, and directories rarely know current products and prices. Small shops end up with neither good records nor a way for nearby customers to find them.",
-    solution: "Built one platform with two connected sides: Dukaset Business for sales, stock, quotations, invoices and customers, and a public marketplace and storefront fed by the same catalogue.",
+    summary: "Dukaset gives Kenyan small businesses a free page online and tools to run the shop behind it. Customers search for what they need and reach the shop on WhatsApp, by phone or by message, with no account needed.",
+    problem: "Shop software only helps with the inside of a business, and online directories rarely know today's products and prices. Small shops end up without good records or an easy way for people nearby to find them.",
+    solution: "One place that does both. A shop adds its products once, and the same list runs the till and fills its public page.",
     keyFeatures: [
-      "Free public shop pages with product listings, local search and WhatsApp or phone contact",
-      "Till, stock, quotations, invoices, suppliers, customers and reports for the paid plans",
-      "Job tracking that shows what is late, what is ready and what each customer owes",
-      "Installable app experience",
-      "Tiered plans with a 14-day trial, manual M-Pesa confirmation and an admin Numbers page for monthly metrics",
-      "Private photo storage in a Neon bucket"
+      "Free shop pages with products, local search and WhatsApp or phone contact",
+      "Till, stock, quotations, invoices, suppliers, customers and reports on the paid plans",
+      "Job tracking that shows what's late, what's ready and what each customer owes",
+      "Installs on a phone like an app",
+      "A 14-day trial on the paid tools, with payment by M-Pesa",
+      "Shop photos are stored privately"
     ],
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Neon", "Neon Auth", "Drizzle", "PWA"],
     imageUrl: "/projects/dukaset.webp",
     screenshots: ["/projects/dukaset.webp"],
     liveUrl: "https://dukaset.versalylabs.co.ke",
     measurableResults: [
-      { label: "Businesses Live (Dec 2026)", value: "4 shop pages" },
-      { label: "Model", value: "Free storefront, paid tools" },
-      { label: "Release Plan", value: "Free storefront stages F0–F7 shipped" }
+      { label: "Live as of Dec 2026", value: "4 shop pages" },
+      { label: "Cost to be listed", value: "Free" },
+      { label: "Trial of the paid tools", value: "14 days" }
     ],
     caseStudy: {
       challenge: "A marketplace is only useful if its stock and prices are current, but small shops will not maintain a second system just to be listed.",
@@ -208,31 +208,31 @@ export const featuredProjects: Project[] = [
   {
     id: "chessdock",
     orderNumber: "04",
-    title: "ChessDock — Chess.com in Your System Tray",
+    title: "ChessDock — Chess on a Hotkey",
     category: "personal",
     role: "Designer & Developer",
     status: "In Development",
-    tagline: "Press a hotkey, play a move, press it again and it's gone, with training from your own mistakes",
+    tagline: "Press a key, play a move, press it again and it's gone",
     period: "2026 · Windows app & web app",
-    summary: "A Windows tray app that drops Chess.com down in a small always-on-top window on a global hotkey. The dock is built, and a web version with Home, Chess.com, Train and Learn tabs is live.",
-    problem: "Players with only a few minutes at a time lose chess to window-switching, and generic puzzles do not target the mistakes they actually make.",
-    solution: "Built a WebView2 desktop shell that keeps the real Chess.com page loaded, plus a local Stockfish pipeline that turns your own blunders into spaced-repetition puzzles.",
+    summary: "A small Windows app that drops Chess.com down over whatever you're doing, then hides it again. There's also a web version that helps you train on your own mistakes.",
+    problem: "If you only have a few minutes between tasks, half of them go on finding the right window. And most puzzles have nothing to do with the mistakes you actually make.",
+    solution: "A little window that appears on a hotkey and remembers where you left it, plus training that turns your own lost chances into puzzles.",
     keyFeatures: [
-      "Global hotkey and tray icon show and hide a resizable always-on-top window that remembers its position",
-      "Hiding keeps the page loaded, so the game clock and board state continue",
-      "Train: Stockfish on your laptop finds where you lost winning chances and turns each into a puzzle that returns on a spaced schedule",
-      "Openings: ranks your openings by results against rating expectation and checks your first 12 moves in the costly ones",
+      "One hotkey shows or hides the board, always on top and right where you left it",
+      "Hiding it doesn't pause anything: the clock and the board carry on",
+      "Train: finds where you lost a winning chance and brings it back as a puzzle until it sticks",
+      "Openings: shows which ones cost you games and checks your first 12 moves",
       "Learn: 59 opening chapters with arrows, recall practice and a ghost match to play on",
-      "Never injects scripts into Chess.com or plays moves for you; it is only a window"
+      "It never plays for you or changes Chess.com. It's only a window"
     ],
     technologies: [".NET", "C#", "WebView2", "JavaScript", "Chessground", "Stockfish", "Chess.com public API", "PWA", "Cloudflare Workers"],
     imageUrl: "/projects/chessdock.webp",
     screenshots: ["/projects/chessdock.webp"],
     liveUrl: "https://chessdock.tedkhalwale386.workers.dev/",
     measurableResults: [
-      { label: "Opening Chapters", value: "59" },
-      { label: "Review Schedule", value: "1, 3, 7, 21, 60 days" },
-      { label: "Engine", value: "Local Stockfish" }
+      { label: "Opening chapters", value: "59" },
+      { label: "Puzzles come back after", value: "1, 3, 7, 21 & 60 days" },
+      { label: "Chess engine", value: "Runs on your laptop" }
     ],
     caseStudy: {
       challenge: "Give a chess website a hotkey-sized footprint without modifying the site or breaking its rules about outside assistance.",
@@ -246,31 +246,31 @@ export const featuredProjects: Project[] = [
   {
     id: "faida-os",
     orderNumber: "05",
-    title: "Faida OS — Personal Operating System",
+    title: "Faida OS — My Daily Planner",
     category: "personal",
     role: "Designer & Developer",
     status: "Active",
-    tagline: "One app for the day plan, university, two businesses, money and home, pushed to the phone at the right time",
+    tagline: "My day, university, two businesses and money in one app I use every day",
     period: "2026 · Daily use",
-    summary: "A single-owner operating system that joins my planner, tasks, calendar, university work, business tracking, KES finances, home and notes into one installable app, and sends the right reminder at the right time.",
-    problem: "Plans, deadlines, client work and money lived in separate tools, so nothing connected and everything demanded attention.",
-    solution: "Built one agenda that every screen and notification reads from, with M-Pesa auto-import, offline-capable phone installation and an assistant that asks for confirmation before it moves money or finishes anything.",
+    summary: "The app I made to run my own life. It holds my plans, tasks, classes, client work, money and notes, and nudges my phone at the right time.",
+    problem: "My plans, deadlines, client work and money lived in different apps. Nothing was connected, and everything wanted my attention at once.",
+    solution: "One agenda that everything feeds into, on my phone, even offline. It reads my M-Pesa records, and its assistant always asks before it logs money or finishes a task.",
     keyFeatures: [
-      "Command Center, Today view, quick capture, planner, calendar and tasks driven by one shared agenda",
-      "University tracking with units, CATs, assignments and Moodle LMS sync",
-      "Business and finance views for two ventures, with M-Pesa import, budgets and bills",
-      "Installable PWA with offline use, queued offline changes and Web Push reminders every 15 minutes",
-      "AI assistant that shows a confirm card before logging money or changing client work",
-      "Weekly encrypted database backups and an automated safe-migration workflow"
+      "One view of today, with quick capture, a planner, a calendar and tasks",
+      "University: units, CATs, assignments and updates from Moodle",
+      "Two businesses and my own money, with M-Pesa import, budgets and bills",
+      "Works offline, and sends reminders to my phone",
+      "An AI assistant that shows me a card to confirm before it logs money or changes client work",
+      "Encrypted backups every week"
     ],
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Neon", "PWA", "Web Push", "GitHub Actions"],
     imageUrl: "/projects/faida-os.webp",
     screenshots: ["/projects/faida-os.webp"],
     githubUrl: "https://github.com/TedKhalwale/Faida-OS",
     measurableResults: [
-      { label: "Reminder Cycle", value: "Every 15 Minutes" },
-      { label: "Secrets Encryption", value: "AES-256-GCM" },
-      { label: "Backups", value: "Weekly, Encrypted" }
+      { label: "Checks for reminders", value: "Every 15 minutes" },
+      { label: "Used", value: "Every day" },
+      { label: "Backups", value: "Weekly & encrypted" }
     ],
     caseStudy: {
       challenge: "Keep calendar, notifications, the daily briefing and the planner from ever disagreeing about what is due, across time zones and offline use.",
@@ -285,22 +285,22 @@ export const featuredProjects: Project[] = [
   {
     id: "mylkio",
     orderNumber: "06",
-    title: "Mylkio — Dairy Farm Management",
+    title: "Mylkio — Dairy Farm App",
     category: "business",
-    role: "Founder & Full-Stack Developer, VersalyLabs",
+    role: "Founder, Designer & Developer, VersalyLabs",
     status: "In Development",
-    tagline: "Know your cows, your milk and your money, built for a phone and weak connectivity",
-    period: "2026 · MVP",
-    summary: "A mobile-first dairy management app for Kenyan farmers who sell milk to cooperatives, traders and households. It replaces notebooks and memory with daily milk records, cow care reminders and simple sales ledgers.",
-    problem: "Farmers lose track of daily yields, vaccination and calving dates, cooperative deductions and what households still owe, and most software is too complex or desktop-bound for daily farm use.",
-    solution: "Designed around six non-negotiable jobs: add cows quickly, log total farm milk in seconds, see cow-care dates, record cooperative deliveries and settlements, record household bills, and work offline.",
+    tagline: "Know your cows, your milk and your money, from your phone",
+    period: "2026 · First version",
+    summary: "A phone app for Kenyan dairy farmers who sell to cooperatives, traders and households. It takes the place of the notebook: daily milk, cow care reminders and who owes what.",
+    problem: "It's easy to lose track of daily milk, vaccination and calving dates, cooperative deductions and what each household still owes. Most farm software is too complicated, or needs a computer.",
+    solution: "Six jobs done simply: add cows, log the day's milk in seconds, see what care is due, record cooperative deliveries, record household bills, and do it all offline.",
     keyFeatures: [
-      "Farm-level milk logging by default, with optional per-cow records on the same screen",
-      "Cow registry with independent status attributes, so a cow can be lactating and pregnant at once",
-      "Consolidated reminders for vaccination, deworming, treatment, pregnancy checks, calving and dry-off",
-      "Two lightweight ledgers: cooperative deliveries with adjustments and expected settlements, and household monthly bills",
-      "Offline capture with visible sync status, and English and Kiswahili for core flows",
-      "Web push reminders and strict separation between farms"
+      "Log the whole farm's milk in one go, or cow by cow if you prefer",
+      "A page for every cow, which can be in milk and pregnant at the same time",
+      "Reminders for vaccination, deworming, treatment, pregnancy checks, calving and dry-off",
+      "Two simple money books: cooperative deliveries and household monthly bills",
+      "Works offline and shows what's still waiting to send, with English and Kiswahili for the main steps",
+      "Each farm's records stay separate"
     ],
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Neon", "Neon Auth", "Zod", "Web Push", "PWA"],
     githubUrl: "https://github.com/TedKhalwale/mylkio-dairy-ms",
@@ -308,9 +308,9 @@ export const featuredProjects: Project[] = [
     screenshots: ["/projects/mylkio.webp"],
     liveUrl: "https://mylkio-dairy-ms-mu.vercel.app",
     measurableResults: [
-      { label: "MVP Jobs", value: "6" },
-      { label: "Planned Languages", value: "English & Kiswahili" },
-      { label: "Connectivity", value: "Offline-First" }
+      { label: "Jobs it does", value: "6" },
+      { label: "Planned languages", value: "English & Kiswahili" },
+      { label: "Internet", value: "Works without it" }
     ],
     caseStudy: {
       challenge: "A milk record must never depend on setting up the whole herd first, and numbers farmers rely on must be trustworthy even when entered offline.",
@@ -324,22 +324,22 @@ export const featuredProjects: Project[] = [
   {
     id: "versaly-crm",
     orderNumber: "07",
-    title: "Versaly CRM — Sales & Customer Retention Platform",
+    title: "Versaly CRM — Sales & Follow-ups",
     category: "saas",
-    role: "Founder & Full-Stack Developer, VersalyLabs",
+    role: "Founder, Designer & Developer, VersalyLabs",
     status: "In Development",
-    tagline: "A multi-tenant CRM with deals, outreach, automation and billing for small service businesses",
-    period: "2026 · Multi-tenant SaaS",
-    summary: "A multi-tenant SaaS CRM for small and mid-sized service businesses and sales teams. Each customer gets an isolated workspace with its own users, leads, pipeline, tasks, proposals and plan, combining lead capture, a communications hub, automation and reporting.",
-    problem: "Small sales teams juggle leads across spreadsheets, social inboxes and email, and lose follow-ups and deals between them.",
-    solution: "Built a self-serve CRM with workspace signup and a 14-day trial, a drag-and-drop pipeline, automatic lead capture, per-workspace roles and Stripe billing.",
+    tagline: "Keeps every lead, chat and follow-up together, so no customer is forgotten",
+    period: "2026 · Web app",
+    summary: "A sales tool for small service businesses. Each business gets its own space for leads, deals, tasks and proposals, so the whole team can see where every customer stands.",
+    problem: "Small sales teams keep leads in spreadsheets, social inboxes and email. Follow-ups slip between them, and so do the sales.",
+    solution: "One board where you drag each deal along as it moves. New leads arrive on their own, and everyone can see who should follow up next.",
     keyFeatures: [
-      "Self-service signup creating an isolated workspace with a 14-day trial and onboarding checklist",
-      "Drag-and-drop Kanban pipeline with configurable stages and lead detail timelines",
-      "Automatic lead capture from a website form, a public API and Meta lead ads, with round-robin assignment",
-      "Workspace roles (admin, manager, agent), signed expiring invitations and seat limits",
-      "Stripe Checkout, billing portal and webhooks with plan-based quotas",
-      "Platform admin console, audit logs, global search and a command palette"
+      "Sign up and get your own space, with a 14-day trial and a checklist to get started",
+      "Drag-and-drop deals board with stages you can change",
+      "New leads come in from your website form or Meta ads and are shared out across the team",
+      "Admin, manager and agent roles, with invitations for the team",
+      "Card payments and billing through Stripe",
+      "Search across everything, and a history of who changed what"
     ],
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "NextAuth", "Stripe", "Framer Motion"],
     githubUrl: "https://github.com/TedKhalwale/Versaly-CRM",
@@ -347,9 +347,9 @@ export const featuredProjects: Project[] = [
     screenshots: ["/projects/versaly-crm.webp"],
     liveUrl: "https://versalylabs-crm.vercel.app",
     measurableResults: [
-      { label: "Pipeline Stages (Default)", value: "8" },
-      { label: "Workspace Roles", value: "3" },
-      { label: "Free Trial", value: "14 Days, No Card" }
+      { label: "Deal stages to start with", value: "8" },
+      { label: "Team roles", value: "3" },
+      { label: "Free trial", value: "14 days, no card" }
     ],
     caseStudy: {
       challenge: "Every customer workspace must be completely isolated while sharing one deployment, one database and one billing integration.",
