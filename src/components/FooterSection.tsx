@@ -170,18 +170,18 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
 
         {/* Bottom Copyright Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div>
+          <div className="text-center sm:text-left">
             © {new Date().getFullYear()} {profile.name} — Web Developer & Software Developer.
           </div>
-          <div className="flex flex-wrap items-center gap-3 text-slate-500 font-mono text-[11px]">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-2 text-slate-500 font-mono text-[11px]">
             <span>Clean Code</span>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <span>Modern Web</span>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <span>Production Ready</span>
             {onOpenAdmin && (
               <>
-                <span>·</span>
+                <span aria-hidden="true" className="hidden sm:inline">·</span>
                 <button
                   onClick={onOpenAdmin}
                   className="inline-flex items-center gap-1 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"

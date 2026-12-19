@@ -18,7 +18,7 @@ export const defaultProfile: DeveloperProfile = {
   timezone: "EAT (UTC+3) / Global Remote",
   email: "khalwaleted@gmail.com",
   phone: "0704611033",
-  photoUrl: "/ted-khalwale-cutout.png",
+  photoUrl: "/ted-khalwale-cutout.webp",
   github: "https://github.com/khalwaleted",
   linkedin: "https://linkedin.com/in/ted-khalwale",
   twitter: "https://x.com/tedkhalwale",

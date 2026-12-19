@@ -68,10 +68,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span>&lt;/&gt;</span>
           </div>
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">
+            <span className="text-base sm:text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap">
               {profile.name}
             </span>
-            <span className="hidden lg:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium text-slate-600 bg-slate-100 border border-slate-200">
+            <span className="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium text-slate-600 bg-slate-100 border border-slate-200">
               Web Developer
             </span>
           </div>

@@ -1,124 +1,70 @@
 import { DeveloperProfile, Project, SkillItem, Article } from '../types.ts';
-import { 
-  defaultProfile, 
-  featuredProjects, 
-  masterSkills, 
-  technicalArticles 
-} from '../data/portfolioData.ts';
 
-const PROFILE_KEY = 'tk_portfolio_profile_v1';
-const PROJECTS_KEY = 'tk_portfolio_projects_v1';
-const SKILLS_KEY = 'tk_portfolio_skills_v1';
-const ARTICLES_KEY = 'tk_portfolio_articles_v1';
-const ADMIN_AUTH_KEY = 'tk_admin_authenticated';
-const ADMIN_PASS_KEY = 'tk_admin_passcode_hash';
+type ContentKey = 'profile' | 'projects' | 'skills' | 'articles';
+export type RemoteContent = Partial<{
+  profile: DeveloperProfile;
+  projects: Project[];
+  skills: SkillItem[];
+  articles: Article[];
+}>;
 
-// Default master administrator passcode for deployment
-const DEFAULT_PASSCODE = 'teddyfaida1234.';
+const call = (path: string, method = 'GET', body?: unknown) =>
+  fetch(path, {
+    method,
+    credentials: 'same-origin',
+    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
 
-export const loadStoredProfile = (): DeveloperProfile => {
+// Public content lives in the database; callers fall back to the built-in defaults when this is empty or fails.
+export const fetchRemoteContent = async (): Promise<RemoteContent> => {
   try {
-    const raw = localStorage.getItem(PROFILE_KEY);
-    if (!raw) return defaultProfile;
-    const parsed = JSON.parse(raw);
-    if (!parsed.photoUrl || parsed.photoUrl === '/avatar.svg' || parsed.photoUrl === '/ted-khalwale.jpg') {
-      parsed.photoUrl = defaultProfile.photoUrl;
-    }
-    return { ...defaultProfile, ...parsed };
+    const res = await call('/api/content');
+    return res.ok ? await res.json() : {};
   } catch {
-    return defaultProfile;
+    return {};
   }
 };
 
-export const saveStoredProfile = (profile: DeveloperProfile): void => {
+const save = async (key: ContentKey, value: unknown): Promise<void> => {
   try {
-    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+    const res = await call('/api/content', 'PUT', { key, value });
+    if (res.status === 401) throw new Error('Your admin session expired. Log in again, then save.');
+    if (!res.ok) throw new Error('Save failed. Your changes were not stored.');
   } catch (e) {
-    console.error('Failed to save profile to localStorage', e);
+    alert(e instanceof Error ? e.message : 'Save failed. Check your connection.');
   }
 };
 
-export const loadStoredProjects = (): Project[] => {
+export const saveStoredProfile = (profile: DeveloperProfile) => save('profile', profile);
+export const saveStoredProjects = (projects: Project[]) => save('projects', projects);
+export const saveStoredSkills = (skills: SkillItem[]) => save('skills', skills);
+export const saveStoredArticles = (articles: Article[]) => save('articles', articles);
+
+export const resetStoredData = async (): Promise<void> => {
+  await call('/api/content', 'DELETE');
+};
+
+export const checkAdminSession = async (): Promise<boolean> => {
   try {
-    const raw = localStorage.getItem(PROJECTS_KEY);
-    if (!raw) return featuredProjects;
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : featuredProjects;
+    const res = await call('/api/auth');
+    return res.ok && (await res.json()).authenticated === true;
   } catch {
-    return featuredProjects;
+    return false;
   }
 };
 
-export const saveStoredProjects = (projects: Project[]): void => {
+// Returns an error message, or null on success.
+export const adminLogin = async (passcode: string): Promise<string | null> => {
   try {
-    localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
-  } catch (e) {
-    console.error('Failed to save projects to localStorage', e);
-  }
-};
-
-export const loadStoredSkills = (): SkillItem[] => {
-  try {
-    const raw = localStorage.getItem(SKILLS_KEY);
-    if (!raw) return masterSkills;
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : masterSkills;
+    const res = await call('/api/auth', 'POST', { passcode });
+    if (res.ok) return null;
+    return (await res.json()).error || 'Login failed.';
   } catch {
-    return masterSkills;
+    return 'Could not reach the server.';
   }
 };
 
-export const saveStoredSkills = (skills: SkillItem[]): void => {
-  try {
-    localStorage.setItem(SKILLS_KEY, JSON.stringify(skills));
-  } catch (e) {
-    console.error('Failed to save skills to localStorage', e);
-  }
-};
-
-export const loadStoredArticles = (): Article[] => {
-  try {
-    const raw = localStorage.getItem(ARTICLES_KEY);
-    if (!raw) return technicalArticles;
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : technicalArticles;
-  } catch {
-    return technicalArticles;
-  }
-};
-
-export const saveStoredArticles = (articles: Article[]): void => {
-  try {
-    localStorage.setItem(ARTICLES_KEY, JSON.stringify(articles));
-  } catch (e) {
-    console.error('Failed to save articles to localStorage', e);
-  }
-};
-
-export const resetStoredData = (): void => {
-  localStorage.removeItem(PROFILE_KEY);
-  localStorage.removeItem(PROJECTS_KEY);
-  localStorage.removeItem(SKILLS_KEY);
-  localStorage.removeItem(ARTICLES_KEY);
-};
-
-export const isAdminAuthenticated = (): boolean => {
-  return sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true';
-};
-
-export const setAdminAuthenticated = (val: boolean): void => {
-  if (val) {
-    sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
-  } else {
-    sessionStorage.removeItem(ADMIN_AUTH_KEY);
-  }
-};
-
-export const verifyAdminPasscode = (input: string): boolean => {
-  const stored = localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_PASSCODE;
-  return input === stored;
-};
-
-export const setCustomPasscode = (newPass: string): void => {
-  localStorage.setItem(ADMIN_PASS_KEY, newPass);
+export const adminLogout = async (): Promise<void> => {
+  await call('/api/auth', 'DELETE').catch(() => undefined);
 };

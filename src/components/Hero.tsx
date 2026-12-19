@@ -33,7 +33,7 @@ export const Hero: React.FC<HeroProps> = ({
     setTimeout(() => setCopiedCode(false), 2000);
   };
 
-  const portraitSrc = profile.photoUrl || '/ted-khalwale-cutout.png';
+  const portraitSrc = profile.photoUrl || '/ted-khalwale-cutout.webp';
 
   return (
     <section id="home" className="relative overflow-hidden pt-12 pb-16 md:pt-16 md:pb-24 bg-[#fafafc] border-b border-slate-200/80">

@@ -1,16 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { 
   experienceData, 
-  skillCategories
+  skillCategories,
+  defaultProfile,
+  featuredProjects,
+  masterSkills,
+  technicalArticles
 } from './data/portfolioData.ts';
 import { DeveloperProfile, Project, Article, SkillItem } from './types.ts';
-import { 
-  loadStoredProfile, 
-  loadStoredProjects, 
-  loadStoredSkills, 
-  loadStoredArticles,
-  isAdminAuthenticated 
-} from './services/adminStorage.ts';
+import { fetchRemoteContent, checkAdminSession } from './services/adminStorage.ts';
 import { Navbar } from './components/Navbar.tsx';
 import { Hero } from './components/Hero.tsx';
 import { AboutSection } from './components/AboutSection.tsx';
@@ -30,11 +28,20 @@ const ContactModal = React.lazy(() => import('./components/ContactModal.tsx').th
 const AdminDashboard = React.lazy(() => import('./components/AdminDashboard.tsx').then(m => ({ default: m.AdminDashboard })));
 
 export default function App() {
-  // Live adjustable state with persistent browser storage
-  const [profile, setProfile] = useState<DeveloperProfile>(() => loadStoredProfile());
-  const [projects, setProjects] = useState<Project[]>(() => loadStoredProjects());
-  const [articles, setArticles] = useState<Article[]>(() => loadStoredArticles());
-  const [skills, setSkills] = useState<SkillItem[]>(() => loadStoredSkills());
+  // Built-in defaults render instantly; content saved from the admin panel (database) overrides them once loaded
+  const [profile, setProfile] = useState<DeveloperProfile>(defaultProfile);
+  const [projects, setProjects] = useState<Project[]>(featuredProjects);
+  const [articles, setArticles] = useState<Article[]>(technicalArticles);
+  const [skills, setSkills] = useState<SkillItem[]>(masterSkills);
+
+  useEffect(() => {
+    fetchRemoteContent().then((c) => {
+      if (c.profile) setProfile({ ...defaultProfile, ...c.profile });
+      if (c.projects?.length) setProjects(c.projects);
+      if (c.skills?.length) setSkills(c.skills);
+      if (c.articles?.length) setArticles(c.articles);
+    });
+  }, []);
 
   // Views & Navigation State
   const [currentView, setCurrentView] = useState<'home' | 'products'>(() => {
@@ -64,7 +71,8 @@ export default function App() {
     }
     return false;
   });
-  const [isAdminAuth, setIsAdminAuth] = useState<boolean>(() => isAdminAuthenticated());
+  const [isAdminAuth, setIsAdminAuth] = useState<boolean>(false);
+  useEffect(() => { checkAdminSession().then(setIsAdminAuth); }, []);
 
   // Global hash change listener for seamless URL navigation
   useEffect(() => {

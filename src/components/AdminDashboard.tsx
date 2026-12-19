@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import { DeveloperProfile, Project, SkillItem, Article } from '../types.ts';
 import { 
-  verifyAdminPasscode, 
-  setAdminAuthenticated, 
+  adminLogin, 
+  adminLogout, 
   saveStoredProfile, 
   saveStoredProjects, 
   saveStoredSkills, 
   saveStoredArticles, 
   resetStoredData,
-  setCustomPasscode 
 } from '../services/adminStorage.ts';
 import { 
   Lock, 
@@ -89,9 +88,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [selectedProjectIndex, setSelectedProjectIndex] = useState<number | null>(null);
   const [isAddingProject, setIsAddingProject] = useState(false);
 
-  // Passcode update state
-  const [newPass, setNewPass] = useState('');
-  const [passUpdated, setPassUpdated] = useState(false);
 
   // New Screenshot Input State
   const [newScreenshotUrl, setNewScreenshotUrl] = useState('');
@@ -191,16 +187,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     setTimeout(() => setSaveToast(null), 3000);
   };
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (verifyAdminPasscode(passcode)) {
-      setAdminAuthenticated(true);
-      onLoginSuccess();
-      setLoginError('');
-      setPasscode('');
-    } else {
-      setLoginError('Invalid admin password. Access denied.');
+    const error = await adminLogin(passcode);
+    if (error) {
+      setLoginError(error);
+      return;
     }
+    onLoginSuccess();
+    setLoginError('');
+    setPasscode('');
   };
 
   // --- SAVE ACTIONS ---
@@ -233,8 +229,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
   const handleResetToDefaults = () => {
     if (window.confirm('Are you sure you want to reset all site adjustments to factory defaults?')) {
-      resetStoredData();
-      window.location.reload();
+      resetStoredData().then(() => window.location.reload());
     }
   };
 
@@ -289,17 +284,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       }
     };
     reader.readAsText(file);
-  };
-
-  const handleChangePasscode = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (newPass.trim().length >= 4) {
-      setCustomPasscode(newPass.trim());
-      setPassUpdated(true);
-      setNewPass('');
-      setTimeout(() => setPassUpdated(false), 3000);
-      showToast('Admin passcode updated successfully!');
-    }
   };
 
   // --- LOGIN VIEW ---
@@ -420,7 +404,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
           <button
             onClick={() => {
-              setAdminAuthenticated(false);
+              adminLogout();
               onLogout();
             }}
             className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-rose-900/50 bg-rose-950/40 hover:bg-rose-900/60 text-xs text-rose-300 transition-colors cursor-pointer"
@@ -583,7 +567,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <span>Export JSON Backup</span>
             </button>
             <div className="text-[10px] text-slate-500 font-mono text-center">
-              Changes persist in browser
+              Saved to the live database
             </div>
           </div>
         </aside>
@@ -1453,39 +1437,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div className="space-y-8 animate-fade-in">
                 <div className="border-b border-white/10 pb-4">
                   <h2 className="text-xl font-bold text-white font-display">System Backup &amp; Admin Security</h2>
-                  <p className="text-xs text-slate-400 mt-0.5">Manage data snapshots, export code-ready JSON, or update your passcode.</p>
-                </div>
-
-                {/* Change Passcode */}
-                <div className="p-5 sm:p-6 rounded-2xl bg-slate-900/60 border border-white/10 space-y-4">
-                  <h3 className="text-sm font-bold text-white font-mono flex items-center gap-2">
-                    <Lock className="w-4 h-4 text-purple-400" />
-                    <span>Change Admin Passcode</span>
-                  </h3>
-                  <p className="text-xs text-slate-400">
-                    Set a new personal passcode for logging into this admin panel.
-                  </p>
-                  <form onSubmit={handleChangePasscode} className="flex flex-col sm:flex-row gap-3 max-w-md">
-                    <input
-                      type="password"
-                      placeholder="Enter new passcode (min 4 characters)"
-                      value={newPass}
-                      onChange={(e) => setNewPass(e.target.value)}
-                      className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-xs focus:border-purple-400 focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      className="liquid-glass-button px-4 py-2.5 rounded-xl text-xs font-semibold text-white cursor-pointer"
-                    >
-                      Update
-                    </button>
-                  </form>
-                  {passUpdated && (
-                    <div className="text-xs text-emerald-400 font-mono flex items-center gap-1.5">
-                      <Check className="w-3.5 h-3.5" />
-                      <span>Passcode updated successfully!</span>
-                    </div>
-                  )}
+                  <p className="text-xs text-slate-400 mt-0.5">Manage data snapshots and export or restore a JSON backup. The admin passcode is set in the Vercel environment (ADMIN_PASSCODE).</p>
                 </div>
 
                 {/* Backup & Restore */}
@@ -1495,7 +1447,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <span>Data Backup &amp; Migration</span>
                   </h3>
                   <p className="text-xs text-slate-400">
-                    Download an offline JSON file containing all customized text, projects, and skills. You can import it on another computer or after clearing your browser cache.
+                    Download an offline JSON file containing all customized text, projects, and skills. Import it to restore the live site content.
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <button
@@ -1526,7 +1478,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <span>Reset to Defaults</span>
                   </h3>
                   <p className="text-xs text-slate-400">
-                    Clears all localStorage adjustments and returns the portfolio to the original built-in state.
+                    Deletes all saved edits from the database and returns the portfolio to the original built-in state.
                   </p>
                   <button
                     onClick={handleResetToDefaults}
