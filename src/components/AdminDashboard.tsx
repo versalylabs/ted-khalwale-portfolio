@@ -766,9 +766,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           problem: "The client operational bottleneck...",
                           solution: "The engineered software solution...",
                           keyFeatures: ["Feature 1", "Feature 2"],
-                          technologies: ["React", "TypeScript", "Node.js"],
-                          imageUrl: "/projects/retailflow.svg",
-                          screenshots: ["/projects/retailflow.svg"]
+                          technologies: ["React", "TypeScript", "Node.js"]
                         };
                         setEditingProjects([...editingProjects, newProj]);
                         setSelectedProjectIndex(editingProjects.length);
@@ -977,7 +975,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 updated[selectedProjectIndex].imageUrl = e.target.value;
                                 setEditingProjects(updated);
                               }}
-                              placeholder="/projects/retailflow.svg or https://..."
+                              placeholder="/projects/your-image.png or https://..."
                               className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-white/15 text-white text-xs font-mono focus:border-purple-400 focus:outline-none"
                             />
                           </div>
@@ -995,41 +993,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               />
                             </label>
 
-                            {/* Preset Buttons */}
-                            <span className="text-[10px] text-slate-500 font-mono">Presets:</span>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const updated = [...editingProjects];
-                                updated[selectedProjectIndex].imageUrl = '/projects/retailflow.svg';
-                                setEditingProjects(updated);
-                              }}
-                              className="text-[10px] font-mono px-2 py-1 rounded bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 cursor-pointer"
-                            >
-                              RetailFlow POS
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const updated = [...editingProjects];
-                                updated[selectedProjectIndex].imageUrl = '/projects/procurecore.svg';
-                                setEditingProjects(updated);
-                              }}
-                              className="text-[10px] font-mono px-2 py-1 rounded bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 cursor-pointer"
-                            >
-                              ProcureCore ERP
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const updated = [...editingProjects];
-                                updated[selectedProjectIndex].imageUrl = '/projects/hospitality.svg';
-                                setEditingProjects(updated);
-                              }}
-                              className="text-[10px] font-mono px-2 py-1 rounded bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 cursor-pointer"
-                            >
-                              Hospitality PMS
-                            </button>
                           </div>
                         </div>
                       </div>
@@ -1070,7 +1033,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           type="text"
                           value={newScreenshotUrl}
                           onChange={(e) => setNewScreenshotUrl(e.target.value)}
-                          placeholder="Paste image URL (e.g. /projects/procurecore.svg or https://...)"
+                          placeholder="Paste image URL (e.g. /projects/your-image.png or https://...)"
                           className="flex-1 px-3 py-1.5 rounded-lg bg-slate-950 border border-white/15 text-white text-xs font-mono focus:border-purple-400 focus:outline-none"
                           onKeyDown={(e) => {
                             if (e.key === 'Enter') {

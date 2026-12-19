@@ -15,6 +15,7 @@ import { AboutSection } from './components/AboutSection.tsx';
 import { SkillsSection } from './components/SkillsSection.tsx';
 import { ProjectsGrid } from './components/ProjectsGrid.tsx';
 import { ArticlesSection } from './components/ArticlesSection.tsx';
+import { StratenSection } from './components/StratenSection.tsx';
 import { FooterSection } from './components/FooterSection.tsx';
 import { LiquidBackground } from './components/LiquidBackground.tsx';
 import { CreativeMarquee } from './components/CreativeMarquee.tsx';
@@ -249,6 +250,9 @@ export default function App() {
               onSelectProject={(p) => setSelectedProject(p)}
               onExploreMore={() => handleNavigate('products')}
             />
+
+            <StratenSection />
+
 
             {/* Blog & Technical Insights */}
             <ArticlesSection

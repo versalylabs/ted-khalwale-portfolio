@@ -29,6 +29,8 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
         return 'Dashboard';
       case 'saas':
         return 'SaaS Product';
+      case 'personal':
+        return 'Personal Tool';
       case 'web':
       default:
         return 'Web Application';

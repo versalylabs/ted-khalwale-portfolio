@@ -32,9 +32,8 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
   const categories = [
     { id: 'all', label: 'All Projects' },
     { id: 'business', label: 'Business Systems' },
-    { id: 'dashboard', label: 'Dashboards' },
-    { id: 'web', label: 'Web Applications & Sites' },
     { id: 'saas', label: 'SaaS & Workflows' },
+    { id: 'personal', label: 'Personal Tools' },
   ];
 
   // Filter projects by search query and category
@@ -66,6 +65,8 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
         return 'Dashboard';
       case 'saas':
         return 'SaaS Product';
+      case 'personal':
+        return 'Personal Tool';
       case 'web':
       default:
         return 'Web App';

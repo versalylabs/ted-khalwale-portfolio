@@ -113,19 +113,19 @@ export const Hero: React.FC<HeroProps> = ({
 
               <div>
                 <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
-                  10+
+                  20+
                 </div>
                 <div className="text-xs text-slate-500 font-medium mt-0.5">
-                  Shipped Systems
+                  Systems Built
                 </div>
               </div>
 
               <div>
                 <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
-                  100%
+                  2
                 </div>
                 <div className="text-xs text-slate-500 font-medium mt-0.5">
-                  Delivery Rate
+                  Companies Founded
                 </div>
               </div>
             </div>

@@ -27,6 +27,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { name: 'Skills', href: '#skills' },
     { name: 'Projects', href: '#projects' },
     { name: 'Products', href: '#products' },
+    { name: 'Straten', href: '#straten' },
     { name: 'Blog', href: '#blog' },
     { name: 'Contact', href: '#contact' },
   ];
