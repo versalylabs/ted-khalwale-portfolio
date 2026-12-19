@@ -214,10 +214,10 @@ export const Hero: React.FC<HeroProps> = ({
               {/* Syntax Highlighted Code Box */}
               <pre className="text-[10px] font-mono leading-relaxed text-slate-700 overflow-x-hidden">
                 <code>
-                  <span className="text-purple-600 font-semibold">const</span> <span className="text-blue-600">developer</span> = &#123;{'\n'}
+                  <span className="text-purple-600 font-semibold">const</span> <span className="text-blue-600">creative</span> = &#123;{'\n'}
                   {'  '}<span className="text-slate-500">name:</span> <span className="text-emerald-700">"{profile.name}"</span>,{'\n'}
-                  {'  '}<span className="text-slate-500">role:</span> <span className="text-emerald-700">"Web & Software"</span>,{'\n'}
-                  {'  '}<span className="text-slate-500">stack:</span> [<span className="text-emerald-700">"React"</span>, <span className="text-emerald-700">"Next.js"</span>]{'\n'}
+                  {'  '}<span className="text-slate-500">role:</span> <span className="text-emerald-700">"Designer & Developer"</span>,{'\n'}
+                  {'  '}<span className="text-slate-500">makes:</span> [<span className="text-emerald-700">"Brands"</span>, <span className="text-emerald-700">"Video"</span>, <span className="text-emerald-700">"Software"</span>]{'\n'}
                   &#125;;
                 </code>
               </pre>
