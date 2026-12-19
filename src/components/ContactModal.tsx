@@ -8,15 +8,12 @@ interface ContactModalProps {
   onClose: () => void;
 }
 
+const EMPTY_FORM = { name: '', email: '', projectType: 'Design & Brand Content', message: '' };
+
 type SubmissionStatus = 'idle' | 'submitting' | 'success' | 'error';
 
 export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onClose }) => {
-  const [formState, setFormState] = useState({
-    name: '',
-    email: '',
-    projectType: 'Business Management System',
-    message: ''
-  });
+  const [formState, setFormState] = useState(EMPTY_FORM);
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<SubmissionStatus>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
@@ -39,12 +36,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
     'Design & Brand Content',
     'Video Editing',
     'Social Media & Marketing',
-    'Business Management System',
-    'Modern Website / Web App',
-    'Interactive Dashboard',
-    'Custom Business Software',
-    'Contract / Freelance Work',
-    'Other Inquiry'
+    'Website',
+    'App or Business System',
+    'Something else'
   ];
 
   const validateEmail = (email: string) => {
@@ -52,13 +46,17 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
   };
 
   const mailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent(
-    `Project Inquiry: ${formState.projectType} — ${formState.name.trim() || 'Client'}`
+    `New project: ${formState.projectType} — ${formState.name.trim() || 'Client'}`
   )}&body=${encodeURIComponent(
-    `Hi Ted,\n\nName: ${formState.name.trim() || '[Your Name]'}\nEmail: ${formState.email.trim() || '[Your Email]'}\nProject Type: ${formState.projectType}\n\nProject Scope & Requirements:\n${formState.message.trim() || '[Project details]'}\n\nBest regards,\n${formState.name.trim() || ''}`
+    `Hi Ted,\n\nName: ${formState.name.trim() || '[Your Name]'}\nEmail: ${formState.email.trim() || '[Your Email]'}\nProject Type: ${formState.projectType}\n\nWhat I have in mind:\n${formState.message.trim() || '[Project details]'}\n\nBest regards,\n${formState.name.trim() || ''}`
+  )}`;
+
+  const whatsappUrl = `https://wa.me/${profile.phone.replace(/\D/g, '').replace(/^0/, '254')}?text=${encodeURIComponent(
+    `Hi Ted, I'm ${formState.name.trim() || '[your name]'}.\n${formState.projectType}: ${formState.message.trim()}`
   )}`;
 
   const handleCopyDraft = () => {
-    const draftText = `To: ${profile.email}\nSubject: Project Inquiry: ${formState.projectType} — ${formState.name.trim() || 'Client'}\n\nHi Ted,\n\nName: ${formState.name.trim() || 'Client'}\nEmail: ${formState.email.trim() || 'Not specified'}\nProject Type: ${formState.projectType}\n\nProject Scope:\n${formState.message.trim() || 'Project inquiry'}`;
+    const draftText = `To: ${profile.email}\nSubject: New project: ${formState.projectType} — ${formState.name.trim() || 'Client'}\n\nHi Ted,\n\nName: ${formState.name.trim() || 'Client'}\nEmail: ${formState.email.trim() || 'Not specified'}\nProject Type: ${formState.projectType}\n\nWhat I have in mind:\n${formState.message.trim() || 'Project inquiry'}`;
     navigator.clipboard.writeText(draftText);
     setCopiedDraft(true);
     setTimeout(() => setCopiedDraft(false), 2500);
@@ -76,7 +74,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
     // 2. Rate-limiting check
     const now = Date.now();
     if (now - lastSubmitTimeRef.current < 20000) {
-      setErrorMessage('Please wait a few seconds before submitting another inquiry.');
+      setErrorMessage('Please wait a few seconds before sending again.');
       setStatus('error');
       return;
     }
@@ -87,19 +85,19 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
     const trimmedMessage = formState.message.trim();
 
     if (trimmedName.length < 2) {
-      setErrorMessage('Please provide your name (at least 2 characters).');
+      setErrorMessage('Please add your name.');
       setStatus('error');
       return;
     }
 
     if (!validateEmail(trimmedEmail)) {
-      setErrorMessage('Please provide a valid email address (e.g. name@domain.com).');
+      setErrorMessage("That email doesn't look right. Please check it.");
       setStatus('error');
       return;
     }
 
     if (trimmedMessage.length < 10) {
-      setErrorMessage('Please include a brief overview of your project requirements (at least 10 characters).');
+      setErrorMessage('Please add a few words about what you need.');
       setStatus('error');
       return;
     }
@@ -124,7 +122,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
           email: trimmedEmail,
           projectType: formState.projectType,
           message: trimmedMessage,
-          _subject: `New Project Inquiry from ${trimmedName} (${formState.projectType})`,
+          _subject: `New message from ${trimmedName} (${formState.projectType})`,
           _captcha: 'false',
           _template: 'table'
         })
@@ -132,16 +130,16 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
 
       lastSubmitTimeRef.current = Date.now();
 
-      if (response.ok) {
+      // FormSubmit answers 200 even when it refuses a message, with success: "false" in the body
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && String(data.success) !== 'false') {
         setStatus('success');
       } else {
-        const errorData = await response.json().catch(() => ({}));
-        const serverError = errorData.message || 'The form gateway encountered a temporary error.';
-        setErrorMessage(`${serverError} You can also send your message directly via email below.`);
+        setErrorMessage("Your message didn't go through. Please send it on WhatsApp or by email instead. Your words are already filled in.");
         setStatus('error');
       }
     } catch {
-      setErrorMessage('Network connection to the messaging gateway timed out. Please click below to send via your email client.');
+      setErrorMessage("Your message didn't go through. Please send it on WhatsApp or by email instead. Your words are already filled in.");
       setStatus('error');
     }
   };
@@ -163,7 +161,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <h2 id="contact-modal-title" className="text-sm font-bold text-slate-900 font-sans">
-              Contact Ted Khalwale · Project Inquiry
+              Tell me what you have in mind
             </h2>
           </div>
 
@@ -185,31 +183,31 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
                 <Check className="w-7 h-7" />
               </div>
               <h3 className="text-xl font-bold text-slate-900 font-display">
-                Inquiry Dispatched Successfully!
+                Got it, thank you!
               </h3>
               <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                Thank you, <strong className="text-slate-900">{formState.name}</strong>. Your project inquiry has been delivered directly to Ted Khalwale. A review will be conducted and a response sent to <strong className="text-indigo-600">{formState.email}</strong> shortly.
+                Your message is on its way, <strong className="text-slate-900">{formState.name}</strong>. I'll reply to <strong className="text-indigo-600">{formState.email}</strong>.
               </p>
               <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
                 <button
                   onClick={() => {
                     setStatus('idle');
-                    setFormState({ name: '', email: '', projectType: 'Business Management System', message: '' });
+                    setFormState(EMPTY_FORM);
                     onClose();
                   }}
                   className="btn-tag px-6 py-2.5 text-white bg-slate-900 hover:bg-tag shadow-sm cursor-pointer"
                 >
-                  Close Window
+                  Close
                 </button>
 
                 <button
                   onClick={() => {
                     setStatus('idle');
-                    setFormState({ name: '', email: '', projectType: 'Business Management System', message: '' });
+                    setFormState(EMPTY_FORM);
                   }}
                   className="btn-tag px-4 py-2.5 text-slate-700 hover:text-slate-900 border border-slate-300 hover:bg-slate-50 cursor-pointer"
                 >
-                  Send Another Inquiry
+                  Send another
                 </button>
               </div>
             </div>
@@ -221,9 +219,18 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
                 <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs space-y-2.5 animate-fade-in">
                   <div className="flex items-start gap-2">
                     <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                    <span>{errorMessage || 'Unable to deliver message through the gateway.'}</span>
+                    <span>{errorMessage || "Your message didn't go through."}</span>
                   </div>
                   <div className="pt-1 flex flex-wrap gap-2">
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-tag text-white font-semibold text-xs transition-colors"
+                    >
+                      <Send className="w-3.5 h-3.5" />
+                      <span>Send on WhatsApp</span>
+                    </a>
                     <a
                       href={mailtoUrl}
                       target="_blank"
@@ -231,7 +238,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs transition-colors"
                     >
                       <Mail className="w-3.5 h-3.5" />
-                      <span>Open in Email Client</span>
+                      <span>Send by email</span>
                     </a>
                     <button
                       type="button"
@@ -239,7 +246,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs transition-colors cursor-pointer"
                     >
                       {copiedDraft ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                      <span>{copiedDraft ? 'Draft Copied!' : 'Copy Draft'}</span>
+                      <span>{copiedDraft ? 'Copied!' : 'Copy message'}</span>
                     </button>
                   </div>
                 </div>
@@ -262,7 +269,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="contact_name" className="block text-xs font-medium text-slate-700 mb-1.5">
-                    Your Name <span className="text-rose-500">*</span>
+                    Your name <span className="text-rose-500">*</span>
                   </label>
                   <input
                     type="text"
@@ -270,7 +277,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
                     required
                     value={formState.name}
                     onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                    placeholder="e.g. Alex Morgan"
+                    placeholder="e.g. Wanjiku Kamau"
                     disabled={status === 'submitting'}
                     className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-400 focus:bg-white transition-colors"
                   />
@@ -278,7 +285,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
 
                 <div>
                   <label htmlFor="contact_email" className="block text-xs font-medium text-slate-700 mb-1.5">
-                    Your Email <span className="text-rose-500">*</span>
+                    Your email <span className="text-rose-500">*</span>
                   </label>
                   <input
                     type="email"
@@ -286,7 +293,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
                     required
                     value={formState.email}
                     onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                    placeholder="alex@company.com"
+                    placeholder="you@example.com"
                     disabled={status === 'submitting'}
                     className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-400 focus:bg-white transition-colors"
                   />
@@ -295,7 +302,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
 
               <div>
                 <label htmlFor="contact_type" className="block text-xs font-medium text-slate-700 mb-1.5">
-                  Project or Inquiry Type
+                  What do you need?
                 </label>
                 <select
                   id="contact_type"
@@ -314,7 +321,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
 
               <div>
                 <label htmlFor="contact_message" className="block text-xs font-medium text-slate-700 mb-1.5">
-                  Project Scope &amp; Goals <span className="text-rose-500">*</span>
+                  Tell me about it <span className="text-rose-500">*</span>
                 </label>
                 <textarea
                   id="contact_message"
@@ -322,7 +329,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
                   rows={4}
                   value={formState.message}
                   onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                  placeholder="Describe your business, key features required, and target deployment timeline..."
+                  placeholder="What you want made, who it's for and when you need it. Rough ideas are fine."
                   disabled={status === 'submitting'}
                   className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-400 focus:bg-white transition-colors resize-none"
                 />
@@ -331,7 +338,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <div className="text-[11px] text-slate-500 font-mono flex items-center gap-1.5">
                   <Sparkles className="w-3 h-3 text-indigo-600 shrink-0" />
-                  <span>Direct inbox: <strong className="text-slate-800">{profile.email}</strong></span>
+                  <span>Goes to: <strong className="text-slate-800">{profile.email}</strong></span>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -352,11 +359,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, profile, onC
                     {status === 'submitting' ? (
                       <>
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>Dispatching...</span>
+                        <span>Sending...</span>
                       </>
                     ) : (
                       <>
-                        <span>Submit Inquiry</span>
+                        <span>Send</span>
                         <Send className="w-3.5 h-3.5" />
                       </>
                     )}

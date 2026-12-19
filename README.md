@@ -123,7 +123,7 @@ See `.env.example`:
 | Variable | Description | Default |
 |---|---|---|
 | `VITE_CONTACT_ENDPOINT` | Optional webhook endpoint for form submissions (e.g. Formspree) | `""` (uses direct mail client fallback) |
-| `VITE_APP_URL` | Canonical domain for SEO and social share cards | `https://tedkhalwale.dev` |
+| `VITE_APP_URL` | Canonical domain for SEO and social share cards | `https://ted-khalwale-portfolio-five.vercel.app` |
 
 ---
 

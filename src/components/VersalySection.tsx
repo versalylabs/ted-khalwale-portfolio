@@ -18,7 +18,7 @@ const industries: [projectId: string, industry: string][] = [
 
 const facts = [
   { value: '2026', label: 'Founded in Nairobi' },
-  { value: '4 shops', label: 'With live pages on Dukaset, as of December 2026' },
+  { value: '4 pages', label: 'Live on Dukaset, our local marketplace, as of December 2026' },
   { value: 'In pilot', label: 'Versandry, with its first Nairobi laundry' },
 ];
 
@@ -64,7 +64,7 @@ export const VersalySection: React.FC<VersalySectionProps> = ({ projects, onSele
           </span>
           <h3 className="mt-4 font-display misprint text-5xl sm:text-7xl">VersalyLabs</h3>
           <p className="mt-4 text-lg leading-relaxed">
-            My software company. Each system is built around how one kind of business really runs, and all of them share
+            The software company I co-founded. Each system is built around how one kind of business really runs, and all of them share
             the same foundation, so what gets solved for a laundry also helps a restaurant or a dairy farm.
           </p>
         </div>

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tedkhalwale.dev/sitemap.xml
+Sitemap: https://ted-khalwale-portfolio-five.vercel.app/sitemap.xml

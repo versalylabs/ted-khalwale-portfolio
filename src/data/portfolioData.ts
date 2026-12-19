@@ -13,7 +13,7 @@ export const defaultProfile: DeveloperProfile = {
   headlineRole: "CREATIVE DESIGNER · VIDEO EDITOR · DEVELOPER",
   specialty: "Brand & Social Content · Poster Design · Video Editing · Marketing · Websites & Software",
   bio: "A creative who's passionate about the concept of bringing artistic ideas & solutions to life through design & development.",
-  aboutDescription: "I create content. That means designing posts, posters and menus, editing videos, planning social media for businesses and, when a project needs more, building the website or system behind it. I run Straten Agency for design and marketing and VersalyLabs for software, so I can take an idea from the first sketch to something people can use.",
+  aboutDescription: "I create content. That means designing posts, posters and menus, editing videos, planning social media for businesses and, when a project needs more, building the website or system behind it. I run Straten Agency for design and marketing and co-founded VersalyLabs for software, so I can take an idea from the first sketch to something people can use.",
   location: "Nairobi, Kenya & Remote",
   timezone: "EAT (UTC+3) / Global Remote",
   email: "khalwaleted@gmail.com",
@@ -94,7 +94,7 @@ export const featuredProjects: Project[] = [
     orderNumber: "01",
     title: "Versandry — Laundry App",
     category: "business",
-    role: "Founder, Designer & Developer, VersalyLabs",
+    role: "Co-founder, Designer & Developer, VersalyLabs",
     status: "In Development",
     tagline: "The laundry shop's paper order book, turned into a phone app",
     period: "2026 · Piloting with a Nairobi laundry",
@@ -132,7 +132,7 @@ export const featuredProjects: Project[] = [
     orderNumber: "02",
     title: "Melio — Restaurant System",
     category: "business",
-    role: "Founder, Designer & Developer, VersalyLabs",
+    role: "Co-founder, Designer & Developer, VersalyLabs",
     status: "In Development",
     tagline: "The till, the kitchen, the stock and online orders, all in one place",
     period: "2026 · Demo live",
@@ -172,7 +172,7 @@ export const featuredProjects: Project[] = [
     orderNumber: "03",
     title: "Dukaset — Shop Tools & Marketplace",
     category: "saas",
-    role: "Founder, Designer & Developer, VersalyLabs",
+    role: "Co-founder, Designer & Developer, VersalyLabs",
     status: "Active",
     tagline: "Run your shop and get found nearby, with a free page for every business",
     period: "2026 · Live",
@@ -192,7 +192,7 @@ export const featuredProjects: Project[] = [
     screenshots: ["/projects/dukaset.webp", "/projects/dukaset-browse.webp", "/projects/dukaset-shop.webp", "/projects/dukaset-item.webp"],
     liveUrl: "https://dukaset.versalylabs.co.ke",
     measurableResults: [
-      { label: "Live as of Dec 2026", value: "4 shop pages" },
+      { label: "Live as of Dec 2026", value: "4 pages" },
       { label: "Cost to be listed", value: "Free" },
       { label: "Trial of the paid tools", value: "14 days" }
     ],
@@ -201,7 +201,7 @@ export const featuredProjects: Project[] = [
       architectureSolution: "The merchant's catalogue, prices and availability live in the same tables that run their till, and the public storefront publishes selected rows from them. Logins come from Neon Auth, while shops and roles are Dukaset's own tables.",
       tradeoffs: "Launched with manual M-Pesa payment confirmation and a free storefront first, to learn what shops actually pay for before building automated billing.",
       results: [
-        "Free storefront plan built and released end to end, live with its first Nairobi shops"
+        "Free storefront plan built and released end to end, live with its first pages"
       ]
     }
   },
@@ -287,7 +287,7 @@ export const featuredProjects: Project[] = [
     orderNumber: "06",
     title: "Mylkio — Dairy Farm App",
     category: "business",
-    role: "Founder, Designer & Developer, VersalyLabs",
+    role: "Co-founder, Designer & Developer, VersalyLabs",
     status: "In Development",
     tagline: "Know your cows, your milk and your money, from your phone",
     period: "2026 · First version",
@@ -326,7 +326,7 @@ export const featuredProjects: Project[] = [
     orderNumber: "07",
     title: "Versaly CRM — Sales & Follow-ups",
     category: "saas",
-    role: "Founder, Designer & Developer, VersalyLabs",
+    role: "Co-founder, Designer & Developer, VersalyLabs",
     status: "In Development",
     tagline: "Keeps every lead, chat and follow-up together, so no customer is forgotten",
     period: "2026 · Web app",
@@ -381,12 +381,12 @@ export const experienceData: ExperienceItem[] = [
   },
   {
     id: "versalylabs",
-    role: "Founder, Designer & Developer",
+    role: "Co-founder, Designer & Developer",
     company: "VersalyLabs",
     location: "Nairobi, Kenya",
     period: "2026 — Present",
     badge: "Current",
-    description: "My software company. It makes apps shaped around how one kind of business really runs: restaurants, laundries, local shops, dairy farms and sales teams.",
+    description: "The software company I co-founded. It makes apps shaped around how one kind of business really runs: restaurants, laundries, local shops, dairy farms and sales teams.",
     achievements: [
       "Designed and built 20+ business systems, from a restaurant till and a laundry app to a sales tool and a local marketplace",
       "Piloting Versandry, a laundry app, with its first Nairobi shop, and running Dukaset, a marketplace that is live with its first pages",
