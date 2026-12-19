@@ -15,6 +15,7 @@ import { AboutSection } from './components/AboutSection.tsx';
 import { SkillsSection } from './components/SkillsSection.tsx';
 import { ProjectsGrid } from './components/ProjectsGrid.tsx';
 import { ArticlesSection } from './components/ArticlesSection.tsx';
+import { StratenWork } from './components/StratenWork.tsx';
 import { StratenSection } from './components/StratenSection.tsx';
 import { FooterSection } from './components/FooterSection.tsx';
 import { VillageBackground } from './components/VillageBackground.tsx';
@@ -133,7 +134,7 @@ export default function App() {
   useEffect(() => {
     const handleScroll = () => {
       if (currentView !== 'home') return;
-      const sections = ['home', 'about', 'skills', 'straten', 'projects', 'blog', 'contact'];
+      const sections = ['home', 'about', 'skills', 'work', 'straten', 'projects', 'blog', 'contact'];
       const scrollY = window.scrollY;
 
       // If scrolled near the bottom of the page, highlight 'contact'
@@ -243,6 +244,9 @@ export default function App() {
             {/* My Skills: Mastered Technologies */}
             <SkillsSection skills={skills} />
 
+            {/* Work I've done: posts, then videos & testimonials */}
+            <StratenWork />
+
             <StratenSection
               projects={projects}
               onSelectProject={(p) => setSelectedProject(p)}
@@ -257,7 +261,7 @@ export default function App() {
             />
 
 
-            {/* Blog & Technical Insights */}
+            {/* Blog */}
             <ArticlesSection
               articles={articles}
               onSelectArticle={(a) => setSelectedArticle(a)}

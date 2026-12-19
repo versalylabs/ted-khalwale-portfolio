@@ -104,22 +104,17 @@ export const StratenWork: React.FC = () => {
   }, [open]);
 
   return (
-    <div id="work" className="max-w-6xl mx-auto mt-16 scroll-mt-24">
-      <h3 className="font-display graffiti-heading text-5xl sm:text-6xl">
-        Work I've done <span className="text-tag">with Straten</span>
-      </h3>
+    <section id="work" className="py-12 px-4 sm:px-6 lg:px-8 scroll-mt-20">
+    <div className="max-w-6xl mx-auto">
+      <h2 className="font-display graffiti-heading text-5xl sm:text-7xl">
+        Work <span className="text-tag">I've done</span>
+      </h2>
       <p className="mt-2 text-slate-600 max-w-2xl">
-        Social content, property videos and design work. Pieces marked as concept or sample work are my own projects;
+        Posts, posters and videos, some for clients and some for the love of it. Pieces marked as concept or sample work are my own projects;
         client work is shown with permission.
       </p>
 
-      <h4 className="mt-10 font-display text-4xl">Video</h4>
-      <p className="mt-1 text-sm text-slate-600">Property walkthroughs and promos, with a few words from clients. Drag to spin, or press play on a video.</p>
-      <div className="mt-4">
-        <VideoWheel videos={videoItems} quotes={testimonials} />
-      </div>
-
-      <h4 className="mt-10 font-display text-4xl">Posts &amp; posters</h4>
+      <h3 className="mt-10 font-display text-4xl">Posts &amp; posters</h3>
       <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Work categories">
         {groups.map((g, k) => (
           <button
@@ -156,6 +151,12 @@ export const StratenWork: React.FC = () => {
         See more on Pinterest
       </a>
 
+      <h3 className="mt-12 font-display text-4xl">Videos &amp; kind words</h3>
+      <p className="mt-1 text-sm text-slate-600">Property walkthroughs and promos, with a few words from Straten clients. Drag to spin, or press play on a video.</p>
+      <div className="mt-4">
+        <VideoWheel videos={videoItems} quotes={testimonials} />
+      </div>
+
       {open && (
         <div
           role="dialog"
@@ -175,5 +176,6 @@ export const StratenWork: React.FC = () => {
         </div>
       )}
     </div>
+    </section>
   );
 };

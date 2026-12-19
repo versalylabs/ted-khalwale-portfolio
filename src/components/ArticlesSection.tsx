@@ -15,10 +15,10 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({ articles, onSe
         {/* Section Header */}
         <div className="text-center mb-10">
           <h2 className="font-display graffiti-heading text-5xl sm:text-7xl">
-            Blog & <span className="text-tag">Articles</span>
+            Notes from <span className="text-tag">the studio</span>
           </h2>
           <p className="text-sm text-slate-600 mt-2 max-w-xl mx-auto">
-            Deep dives into frontend engineering, modern web performance, and developer productivity.
+            How I think about design, content and the things I build.
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({ articles, onSe
               </div>
 
               <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                <span>Read Full Article</span>
+                <span>Read it</span>
                 <ArrowUpRight className="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </div>
             </div>

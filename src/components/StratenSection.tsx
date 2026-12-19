@@ -1,5 +1,4 @@
 import React from 'react';
-import { StratenWork } from './StratenWork.tsx';
 import { VersalySection } from './VersalySection.tsx';
 
 const kits = [
@@ -138,8 +137,6 @@ export const StratenSection: React.FC<React.ComponentProps<typeof VersalySection
           </a>
         </div>
       </div>
-
-      <StratenWork />
 
       <VersalySection {...versaly} />
     </div>

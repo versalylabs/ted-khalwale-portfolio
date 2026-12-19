@@ -62,10 +62,13 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({ article, onClose }) 
           <div className="text-sm sm:text-base text-slate-700 leading-relaxed space-y-4">
             {article.content.split('\n\n').map((paragraph, idx) => {
               if (paragraph.startsWith('### ')) {
+                // Text on the lines right after a heading is its paragraph
+                const [heading, ...body] = paragraph.slice(4).split('\n');
                 return (
-                  <h3 key={idx} className="text-lg font-bold text-slate-900 pt-4 pb-1 font-display">
-                    {paragraph.replace('### ', '')}
-                  </h3>
+                  <React.Fragment key={idx}>
+                    <h3 className="text-2xl text-slate-900 pt-4 font-display">{heading}</h3>
+                    {body.length > 0 && <p>{body.join('\n')}</p>}
+                  </React.Fragment>
                 );
               }
               if (paragraph.startsWith('1. ') || paragraph.startsWith('- ')) {

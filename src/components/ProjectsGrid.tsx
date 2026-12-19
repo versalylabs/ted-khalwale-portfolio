@@ -24,13 +24,13 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
   const getCategoryLabel = (cat: string) => {
     switch (cat) {
       case 'business':
-        return 'Business System';
+        return 'For businesses';
       case 'dashboard':
         return 'Dashboard';
       case 'saas':
-        return 'SaaS Product';
+        return 'Online platform';
       case 'personal':
-        return 'Personal Tool';
+        return 'Made for myself';
       case 'web':
       default:
         return 'Web Application';
@@ -101,7 +101,7 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
                         />
                         <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2.5">
                           <span className="text-[10px] font-mono font-semibold text-white bg-slate-900/90 px-2.5 py-1 rounded-lg backdrop-blur-md shadow-md">
-                            View Case Study ↗
+                            See the story ↗
                           </span>
                         </div>
                       </div>
@@ -149,7 +149,7 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
                   {project.period.split('·')[0].trim()}
                 </span>
                 <span className="font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors flex items-center gap-1">
-                  <span>View Case Study</span>
+                  <span>See the story</span>
                   <ArrowUpRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </span>
               </div>
@@ -207,7 +207,7 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
               <ArrowRight className="w-4 h-4 text-slate-300 group-hover:translate-x-1 transition-transform" />
             </button>
             <p className="text-xs text-slate-500 mt-2.5 font-mono">
-              Browse full portfolio catalog, case studies & architecture highlights
+              Every app and tool I've made, and the story behind each one
             </p>
           </div>
         )}

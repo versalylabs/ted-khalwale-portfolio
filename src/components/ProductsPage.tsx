@@ -30,10 +30,10 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   const categories = [
-    { id: 'all', label: 'All Projects' },
-    { id: 'business', label: 'Business Systems' },
-    { id: 'saas', label: 'SaaS & Workflows' },
-    { id: 'personal', label: 'Personal Tools' },
+    { id: 'all', label: 'Everything' },
+    { id: 'business', label: 'For businesses' },
+    { id: 'saas', label: 'Online platforms' },
+    { id: 'personal', label: 'Made for myself' },
   ];
 
   // Filter projects by search query and category
@@ -60,13 +60,13 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
   const getCategoryBadgeLabel = (cat: string) => {
     switch (cat) {
       case 'business':
-        return 'Business System';
+        return 'For businesses';
       case 'dashboard':
         return 'Dashboard';
       case 'saas':
-        return 'SaaS Product';
+        return 'Online platform';
       case 'personal':
-        return 'Personal Tool';
+        return 'Made for myself';
       case 'web':
       default:
         return 'Web App';
@@ -88,7 +88,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
         <div className="flex items-center gap-3">
           <span className="text-xs font-mono text-slate-500 hidden sm:inline-block">
-            Showing <span className="text-slate-900 font-bold">{filteredProjects.length}</span> of {projects.length} Works
+            Showing <span className="text-slate-900 font-bold">{filteredProjects.length}</span> of {projects.length} projects
           </span>
           <button
             onClick={onOpenContact}
@@ -103,54 +103,25 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
       {/* Page Header */}
       <div className="mb-10 space-y-4">
         <h1 className="font-display graffiti-heading text-5xl sm:text-7xl">
-          Shipped Projects & <span className="text-tag">Systems</span>
+          Things I've <span className="text-tag">made</span>
         </h1>
 
         <p className="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
-          Explore the various web applications, business management tools, and interactive dashboards engineered by Ted Khalwale. Each project is designed to resolve real business bottlenecks, streamline daily operations, and provide clear user experiences.
+          Some ideas need more than a poster. These are the apps and tools I've designed and built: for restaurants, laundries, small shops and farms, and a couple for myself. Some are in use today and some are still being made, and each one says which.
         </p>
 
-        {/* Quick Highlights Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
-          <div className="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center shrink-0 font-bold text-xs">
-              01
+        {/* Counts come from the projects themselves */}
+        <div className="grid grid-cols-3 gap-3 pt-4 max-w-2xl">
+          {[
+            { value: projects.length, label: 'Projects here' },
+            { value: projects.filter((p) => p.status === 'Active').length, label: 'In use today' },
+            { value: projects.filter((p) => p.status === 'In Development').length, label: 'Still being made' },
+          ].map((c) => (
+            <div key={c.label} className="bg-white p-3.5 border border-slate-200 shadow-sm">
+              <div className="text-4xl font-display text-tag">{c.value}</div>
+              <div className="text-xs text-slate-600">{c.label}</div>
             </div>
-            <div>
-              <div className="text-xs font-bold text-slate-900 font-mono">{projects.length} Works</div>
-              <div className="text-[10px] text-slate-500">Featured Catalog</div>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center shrink-0 font-bold text-xs">
-              02
-            </div>
-            <div>
-              <div className="text-xs font-bold text-slate-900 font-mono">Full-Stack</div>
-              <div className="text-[10px] text-slate-500">React · Next · Node</div>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center shrink-0 font-bold text-xs">
-              03
-            </div>
-            <div>
-              <div className="text-xs font-bold text-slate-900 font-mono">Sub-Second</div>
-              <div className="text-[10px] text-slate-500">Fast Page Loads</div>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center shrink-0 font-bold text-xs">
-              04
-            </div>
-            <div>
-              <div className="text-xs font-bold text-slate-900 font-mono">Custom Built</div>
-              <div className="text-[10px] text-slate-500">Zero Template Bloat</div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
 
@@ -165,7 +136,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search projects by keyword, technology, or feature..."
+              placeholder="Search: laundry, restaurant, chess..."
               className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:border-slate-400 focus:bg-white transition-all"
             />
             {searchQuery && (
@@ -184,7 +155,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           <div className="flex items-center gap-2 text-xs font-mono text-slate-500 shrink-0">
             <Filter className="w-3.5 h-3.5 text-slate-700" />
             <span>Category:</span>
-            <span className="text-slate-900 font-semibold uppercase">{selectedCategory}</span>
+            <span className="text-slate-900 font-semibold ">{categories.find((c) => c.id === selectedCategory)?.label}</span>
           </div>
 
         </div>
@@ -256,7 +227,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                           <span className="w-2 h-2 rounded-full bg-emerald-400" />
                         </div>
                         <span className="text-[9px] text-slate-500 truncate max-w-[130px]">
-                          {project.title.toLowerCase().replace(/[^a-z0-9]/g, '-')}.app
+                          {project.title.split(' — ')[0]}
                         </span>
                       </div>
                       
@@ -269,7 +240,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                         />
                         <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2.5">
                           <span className="text-[10px] font-mono font-semibold text-white bg-slate-900/90 px-2.5 py-1 rounded-lg backdrop-blur-md shadow-md">
-                            View Case Study ↗
+                            See the story ↗
                           </span>
                         </div>
                       </div>
@@ -325,7 +296,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               {/* Card Footer */}
               <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
                 <span className="font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors flex items-center gap-1">
-                  <span>View Case Study</span>
+                  <span>See the story</span>
                   <ArrowUpRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </span>
 
@@ -366,9 +337,9 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center mx-auto">
             <Compass className="w-6 h-6" />
           </div>
-          <h3 className="text-lg font-bold text-slate-900">No projects found</h3>
+          <h3 className="text-lg font-bold text-slate-900">Nothing here yet</h3>
           <p className="text-xs sm:text-sm text-slate-600">
-            No projects match the query "{searchQuery || selectedCategory}". Try searching another keyword or reset the category filter.
+            Nothing matches that search. Try another word, or show everything again.
           </p>
           <button
             onClick={() => {
@@ -377,7 +348,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             }}
             className="btn-tag inline-flex items-center gap-2 px-4 py-2 text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer"
           >
-            <span>Reset All Filters</span>
+            <span>Show everything</span>
           </button>
         </div>
       )}
@@ -389,10 +360,10 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             <Rocket className="w-5 h-5" />
           </div>
           <h3 className="text-4xl sm:text-5xl text-white font-display">
-            Need a custom business system or modern website?
+            Got an idea you want made?
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            From greenfield architecture to scaling operational workflows, Ted Khalwale delivers clean, resilient software tailored to your goals.
+            Posts, a video, a website or a whole system. Tell me what you're picturing and we'll work out what it needs.
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <button

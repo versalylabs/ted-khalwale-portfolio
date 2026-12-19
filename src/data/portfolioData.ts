@@ -422,39 +422,45 @@ export const skillCategories: TechSkillCategory[] = [
 
 export const technicalArticles: Article[] = [
   {
-    id: "building-business-management-systems",
-    title: "Key Principles for Engineering Reliable Business Management Systems",
-    date: "2024",
-    readTime: "5 min read",
-    category: "Software Architecture",
-    summary: "How to design inventory, billing, and operational software that businesses can rely on daily without data loss or UI friction.",
-    content: `When building software that businesses rely on for daily operations—such as inventory management, order tracking, and billing—reliability is the paramount requirement.
-    
-### 1. Data Integrity Comes First
-Every transaction affecting inventory quantities or billing ledgers must be atomic. Utilizing relational databases like PostgreSQL with proper database transactions prevents partial updates and inventory mismatch.
+    id: "month-of-posts-one-brand",
+    title: "How to Make a Month of Posts Look Like One Brand",
+    date: "Dec 2026",
+    readTime: "2 min read",
+    category: "Design & Content",
+    summary: "Twenty posts can look like twenty different businesses. A few decisions made before you open Photoshop stop that happening.",
+    content: `Scroll through a small business's page and you can often tell which posts were made on a busy day. The font changes, the colours drift, and the logo moves around. Each post might be fine alone, but together they don't look like anyone in particular.
 
-### 2. Intuitive, Low-Friction Workflows
-Staff members use operational systems for hours every day. The interface must be straightforward, keyboard-accessible, and free of unnecessary modal confirmations for common repetitive tasks.
+### Decide the rules first
+Before designing anything, settle the small things: two fonts, a short list of colours, where the logo sits and how photos are treated. It feels slow on day one. By the fifth post it's the reason you're moving quickly.
 
-### 3. Clear Audit Trails
-Every status change, stock deduction, and payment recording should carry a verifiable audit timestamp. This gives business owners complete visibility into their operational history.`
+### Plan in themes, not single posts
+A blank calendar is hard to fill. Four themes are much easier. For a restaurant that could be the food, the offers, the people and a question for the audience. Rotate them and the page stays varied without losing its look.
+
+### Let one thing shout
+Every post needs one clear thing to notice first: the dish, the price or the date. If everything is big, nothing is. When a design feels crowded, I'd take something out before making anything smaller.
+
+### Look at it as a grid
+People meet a page as a wall of small squares. Put the whole month side by side and shrink it down. The post that doesn't belong shows itself straight away.`
   },
   {
-    id: "optimizing-modern-web-performance",
-    title: "Practical Steps for Sub-Second Modern Web Application Performance",
-    date: "2024",
-    readTime: "6 min read",
-    category: "Web Engineering",
-    summary: "Actionable techniques for eliminating layout shifts, reducing bundle sizes, and building fast, responsive web applications.",
-    content: `Web performance directly impacts user engagement and conversion rates. Here are the core practices I apply to every web project:
+    id: "design-an-app-like-a-poster",
+    title: "Why I Design an App the Way I Design a Poster",
+    date: "Dec 2026",
+    readTime: "2 min read",
+    category: "Design & Software",
+    summary: "A poster has a few seconds to make its point. So does a screen in a busy shop.",
+    content: `A poster and a business app look like very different jobs. But both are read by someone who is busy, standing up and thinking about something else.
 
-### 1. Zero Layout Shift (CLS)
-Always reserve aspect-ratio containers for images and dynamic media before they finish loading. This prevents the jarring content jumping that frustrates mobile visitors.
+### One screen, one job
+A good poster says one thing. A good screen asks for one thing. In Versandry, the laundry app I'm building, the target is to take an order in under 90 seconds, so anything that doesn't help with the order in front of you has to go somewhere else.
 
-### 2. Strategic State Placement
-Keep React state as localized as possible. Avoid lifting transient input or hover state to top-level providers, which triggers unnecessary cascade re-renders across the entire tree.
+### Size is an instruction
+On a poster, the biggest thing gets read first. On a screen, the biggest button gets pressed first. If the important action is the same size as everything around it, the design is making people stop and search.
 
-### 3. Mobile-First Responsive Design
-Test on realistic mobile network speeds and small screens from day one. A website that performs flawlessly on a 4G smartphone will fly on desktop.`
+### Pictures beat descriptions
+"Blue shirt, small stain" can describe a lot of shirts. A photo can't be confused so easily. That's why Versandry takes pictures of items as they come in, for the same reason a menu post leads with the food.
+
+### Test it where it will live
+A poster that works on my monitor can disappear on a wall. An app that works at my desk can fail on a shop phone with a weak connection. Look at the work in its real place before calling it finished.`
   }
 ];
