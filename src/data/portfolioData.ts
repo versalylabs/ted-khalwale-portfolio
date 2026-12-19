@@ -149,7 +149,7 @@ export const featuredProjects: Project[] = [
     ],
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Express", "Prisma", "PostgreSQL", "Neon", "JWT", "PWA", "M-Pesa Daraja"],
     imageUrl: "/projects/melio.webp",
-    screenshots: ["/projects/melio.webp"],
+    screenshots: ["/projects/melio.webp", "/projects/melio-menu.webp", "/projects/melio-order.webp", "/projects/melio-gallery.webp", "/projects/melio-book.webp"],
     githubUrl: "https://github.com/TedKhalwale/melio-rms",
     liveUrl: "https://melio-rms.vercel.app",
     measurableResults: [
@@ -189,7 +189,7 @@ export const featuredProjects: Project[] = [
     ],
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Neon", "Neon Auth", "Drizzle", "PWA"],
     imageUrl: "/projects/dukaset.webp",
-    screenshots: ["/projects/dukaset.webp"],
+    screenshots: ["/projects/dukaset.webp", "/projects/dukaset-browse.webp", "/projects/dukaset-shop.webp", "/projects/dukaset-item.webp"],
     liveUrl: "https://dukaset.versalylabs.co.ke",
     measurableResults: [
       { label: "Live as of Dec 2026", value: "4 shop pages" },
@@ -227,7 +227,7 @@ export const featuredProjects: Project[] = [
     ],
     technologies: [".NET", "C#", "WebView2", "JavaScript", "Chessground", "Stockfish", "Chess.com public API", "PWA", "Cloudflare Workers"],
     imageUrl: "/projects/chessdock.webp",
-    screenshots: ["/projects/chessdock.webp"],
+    screenshots: ["/projects/chessdock.webp", "/projects/chessdock-learn.webp", "/projects/chessdock-lesson.webp", "/projects/chessdock-endgames.webp", "/projects/chessdock-bots.webp"],
     liveUrl: "https://chessdock.tedkhalwale386.workers.dev/",
     measurableResults: [
       { label: "Opening chapters", value: "59" },
@@ -305,7 +305,7 @@ export const featuredProjects: Project[] = [
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Neon", "Neon Auth", "Zod", "Web Push", "PWA"],
     githubUrl: "https://github.com/TedKhalwale/mylkio-dairy-ms",
     imageUrl: "/projects/mylkio.webp",
-    screenshots: ["/projects/mylkio.webp"],
+    screenshots: ["/projects/mylkio.webp", "/projects/mylkio-dashboard.webp", "/projects/mylkio-milk.webp", "/projects/mylkio-sales.webp", "/projects/mylkio-finance.webp"],
     liveUrl: "https://mylkio-dairy-ms-mu.vercel.app",
     measurableResults: [
       { label: "Jobs it does", value: "6" },
@@ -344,7 +344,7 @@ export const featuredProjects: Project[] = [
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "NextAuth", "Stripe", "Framer Motion"],
     githubUrl: "https://github.com/TedKhalwale/Versaly-CRM",
     imageUrl: "/projects/versaly-crm.webp",
-    screenshots: ["/projects/versaly-crm.webp"],
+    screenshots: ["/projects/versaly-crm.webp", "/projects/versaly-crm-pipeline.webp", "/projects/versaly-crm-inbox.webp", "/projects/versaly-crm-why.webp"],
     liveUrl: "https://versalylabs-crm.vercel.app",
     measurableResults: [
       { label: "Deal stages to start with", value: "8" },
@@ -381,17 +381,17 @@ export const experienceData: ExperienceItem[] = [
   },
   {
     id: "versalylabs",
-    role: "Founder & Full-Stack Developer",
+    role: "Founder, Designer & Developer",
     company: "VersalyLabs",
     location: "Nairobi, Kenya",
     period: "2026 — Present",
     badge: "Current",
-    description: "Building adaptable, industry-specific business software on one shared foundation of design and engineering: restaurants, laundries, local commerce, dairy farming and sales teams.",
+    description: "My software company. It makes apps shaped around how one kind of business really runs: restaurants, laundries, local shops, dairy farms and sales teams.",
     achievements: [
-      "Designed and built 20+ business management systems across industries, from restaurant and laundry operations to a CRM and a local commerce marketplace",
-      "Running Versandry, a laundry app, in pilot with its first Nairobi shop, and Dukaset, which is live with its first shops",
-      "Built payment and messaging flows for the Kenyan market, including M-Pesa and SMS through Africa's Talking",
-      "Wrote the product specs, runbooks and go-live checklists for each system alongside the code"
+      "Designed and built 20+ business systems, from a restaurant till and a laundry app to a sales tool and a local marketplace",
+      "Piloting Versandry, a laundry app, with its first Nairobi shop, and running Dukaset, a marketplace that is live with its first pages",
+      "Designed for how Kenyan businesses work: M-Pesa, SMS, small screens and weak internet",
+      "Takes each product from the first sketch and brand to the finished app"
     ],
     stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL", "Neon", "Prisma", "Drizzle"]
   }

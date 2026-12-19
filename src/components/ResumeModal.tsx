@@ -101,34 +101,59 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ profile, experience, s
               </div>
               <div className="flex sm:justify-end items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-slate-500" />
-                <a href={profile.github} target="_blank" rel="noreferrer" className="hover:underline">
-                  {profile.github.replace('https://', '')}
+                <a href={profile.instagram} target="_blank" rel="noreferrer" className="hover:underline">
+                  {profile.instagram.replace('https://www.', '').replace(/\/$/, '')}
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Technical Competencies Matrix */}
+          {/* What I do */}
           <div>
             <h2 className="text-xs uppercase font-bold tracking-widest text-slate-500 border-b border-slate-200 pb-1 mb-3">
-              Technical Competencies
+              What I do
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
+              <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
+                <div className="font-bold text-slate-900">Design & Brand Content</div>
+                <p className="text-[11px] text-slate-600">Posts, posters, menus and brand kits for restaurants, real estate and small businesses.</p>
+              </div>
+              <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
+                <div className="font-bold text-slate-900">Video & Motion</div>
+                <p className="text-[11px] text-slate-600">Reels, property videos and promo clips edited for social media.</p>
+              </div>
+              <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
+                <div className="font-bold text-slate-900">Marketing & Social Media</div>
+                <p className="text-[11px] text-slate-600">Content calendars and managed social media through Straten Agency.</p>
+              </div>
+              <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
+                <div className="font-bold text-slate-900">Websites & Software</div>
+                <p className="text-[11px] text-slate-600">Websites, dashboards and business systems built through VersalyLabs.</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Skills, creative first */}
+          <div>
+            <h2 className="text-xs uppercase font-bold tracking-widest text-slate-500 border-b border-slate-200 pb-1 mb-3">
+              Skills &amp; Tools
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
-                <strong className="text-slate-800">Web & Frontend:</strong>
-                <span className="text-slate-600 ml-1">React.js, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS</span>
+                <strong className="text-slate-800">Design:</strong>
+                <span className="text-slate-600 ml-1">Photoshop, social media posts, posters, menus, flyers, logos and brand kits</span>
               </div>
               <div>
-                <strong className="text-slate-800">Backend & Services:</strong>
-                <span className="text-slate-600 ml-1">Node.js, Express, RESTful APIs, WebSockets, Middleware Architecture</span>
+                <strong className="text-slate-800">Video &amp; Motion:</strong>
+                <span className="text-slate-600 ml-1">After Effects, reels, property videos, promo clips and motion graphics</span>
               </div>
               <div>
-                <strong className="text-slate-800">Databases & Storage:</strong>
-                <span className="text-slate-600 ml-1">PostgreSQL, Prisma ORM, SQL, Relational Schema Modeling</span>
+                <strong className="text-slate-800">Marketing:</strong>
+                <span className="text-slate-600 ml-1">Content calendars, captions in English and Kiswahili, managed Instagram and Facebook pages</span>
               </div>
               <div>
-                <strong className="text-slate-800">Tooling & Quality:</strong>
-                <span className="text-slate-600 ml-1">Git, GitHub, Vercel, Docker, Responsive Design, Web Performance (Core Web Vitals)</span>
+                <strong className="text-slate-800">Websites &amp; Software:</strong>
+                <span className="text-slate-600 ml-1">React, Next.js, TypeScript, Tailwind CSS, Node.js, PostgreSQL, Git</span>
               </div>
             </div>
           </div>
@@ -165,35 +190,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ profile, experience, s
                   </ul>
 
                   <div className="text-[10px] font-mono text-slate-500 pt-0.5">
-                    Stack: {exp.stack.join(', ')}
+                    Tools & skills: {exp.stack.join(', ')}
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
-
-          {/* Core Service Offerings */}
-          <div>
-            <h2 className="text-xs uppercase font-bold tracking-widest text-slate-500 border-b border-slate-200 pb-1 mb-3">
-              Core Service Offerings
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
-              <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
-                <div className="font-bold text-slate-900">Design & Brand Content</div>
-                <p className="text-[11px] text-slate-600">Posts, posters, menus and brand kits for restaurants, real estate and small businesses.</p>
-              </div>
-              <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
-                <div className="font-bold text-slate-900">Video & Motion</div>
-                <p className="text-[11px] text-slate-600">Reels, property videos and promo clips edited for social media.</p>
-              </div>
-              <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
-                <div className="font-bold text-slate-900">Marketing & Social Media</div>
-                <p className="text-[11px] text-slate-600">Content calendars and managed social media through Straten Agency.</p>
-              </div>
-              <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
-                <div className="font-bold text-slate-900">Websites & Business Software</div>
-                <p className="text-[11px] text-slate-600">Websites, dashboards and business systems built through VersalyLabs.</p>
-              </div>
             </div>
           </div>
 
