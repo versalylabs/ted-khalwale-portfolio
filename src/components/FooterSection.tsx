@@ -110,6 +110,8 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
                   <Linkedin className="w-4 h-4" />
                 </a>
 
+                {profile.twitter && (
+
                 <a
                   href={profile.twitter}
                   target="_blank"
@@ -119,6 +121,8 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
                 >
                   <Twitter className="w-4 h-4" />
                 </a>
+
+                )}
 
                 <a
                   href={profile.instagram}

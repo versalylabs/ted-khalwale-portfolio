@@ -20,9 +20,9 @@ export const defaultProfile: DeveloperProfile = {
   phone: "0704611033",
   photoUrl: "/ted-khalwale-cutout.webp",
   github: "https://github.com/TedKhalwale",
-  linkedin: "https://linkedin.com/in/ted-khalwale",
-  twitter: "https://x.com/tedkhalwale",
-  instagram: "https://instagram.com/tedkhalwale",
+  linkedin: "https://www.linkedin.com/in/ted-khalwale-2249a2312/",
+  twitter: "",
+  instagram: "https://www.instagram.com/ted.khalwale/",
   yearsExperience: 2,
   focusAreas: [
     {
