@@ -190,7 +190,7 @@ export const featuredProjects: Project[] = [
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Neon", "Neon Auth", "Drizzle", "PWA"],
     imageUrl: "/projects/dukaset.webp",
     screenshots: ["/projects/dukaset.webp"],
-    liveUrl: "https://dukaset-ten.vercel.app",
+    liveUrl: "https://dukaset.versalylabs.co.ke",
     measurableResults: [
       { label: "Businesses Live (Dec 2026)", value: "4 shop pages" },
       { label: "Model", value: "Free storefront, paid tools" },

@@ -9,11 +9,11 @@ interface ArticlesSectionProps {
 
 export const ArticlesSection: React.FC<ArticlesSectionProps> = ({ articles, onSelectArticle }) => {
   return (
-    <section id="blog" className="py-20">
+    <section id="blog" className="py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center mb-14">
+        <div className="text-center mb-10">
           <h2 className="font-display graffiti-heading text-5xl sm:text-7xl">
             Blog & <span className="text-tag">Articles</span>
           </h2>

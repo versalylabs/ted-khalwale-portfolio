@@ -25,7 +25,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ profile, onOpenCon
   ];
 
   return (
-    <footer id="contact" className="pt-16 pb-12 text-slate-700">
+    <footer id="contact" className="pt-12 pb-10 text-slate-700">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Contact Banner Card */}

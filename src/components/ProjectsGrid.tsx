@@ -38,11 +38,11 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
   };
 
   return (
-    <section id="projects" className="py-20">
+    <section id="projects" className="py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <h2 className="font-display graffiti-heading text-5xl sm:text-7xl">
             Projects & <span className="text-tag">Systems</span>
           </h2>
@@ -197,7 +197,7 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
 
         {/* Explore More Products & Works CTA Button */}
         {onExploreMore && (
-          <div className="flex flex-col items-center justify-center mt-12 pt-4">
+          <div className="flex flex-col items-center justify-center mt-8">
             <button
               onClick={onExploreMore}
               className="btn-tag group inline-flex items-center gap-3.5 px-8 py-3.5 bg-slate-900 hover:bg-tag text-white shadow-md hover:shadow-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"

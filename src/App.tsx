@@ -243,7 +243,11 @@ export default function App() {
             {/* My Skills: Mastered Technologies */}
             <SkillsSection skills={skills} />
 
-            <StratenSection />
+            <StratenSection
+              projects={projects}
+              onSelectProject={(p) => setSelectedProject(p)}
+              onOpenContact={() => setContactOpen(true)}
+            />
 
             {/* Featured Projects: 01, 02, 03 */}
             <ProjectsGrid

@@ -104,7 +104,7 @@ export const StratenWork: React.FC = () => {
   }, [open]);
 
   return (
-    <div id="work" className="max-w-6xl mx-auto mt-20 scroll-mt-24">
+    <div id="work" className="max-w-6xl mx-auto mt-16 scroll-mt-24">
       <h3 className="font-display graffiti-heading text-5xl sm:text-6xl">
         Work I've done <span className="text-tag">with Straten</span>
       </h3>
@@ -113,13 +113,13 @@ export const StratenWork: React.FC = () => {
         client work is shown with permission.
       </p>
 
-      <h4 className="mt-14 font-display text-4xl">Video</h4>
+      <h4 className="mt-10 font-display text-4xl">Video</h4>
       <p className="mt-1 text-sm text-slate-600">Property walkthroughs and promos, with a few words from clients. Drag to spin, or press play on a video.</p>
       <div className="mt-4">
         <VideoWheel videos={videoItems} quotes={testimonials} />
       </div>
 
-      <h4 className="mt-14 font-display text-4xl">Posts &amp; posters</h4>
+      <h4 className="mt-10 font-display text-4xl">Posts &amp; posters</h4>
       <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Work categories">
         {groups.map((g, k) => (
           <button

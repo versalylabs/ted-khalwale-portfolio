@@ -74,7 +74,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen pt-8 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto animate-fade-in">
+    <div className="min-h-screen pt-8 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto animate-fade-in">
       
       {/* Top Breadcrumb & Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-200">
@@ -101,7 +101,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
       </div>
 
       {/* Page Header */}
-      <div className="mb-12 space-y-4">
+      <div className="mb-10 space-y-4">
         <h1 className="font-display graffiti-heading text-5xl sm:text-7xl">
           Shipped Projects & <span className="text-tag">Systems</span>
         </h1>
@@ -383,7 +383,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
       )}
 
       {/* Bottom CTA Banner */}
-      <div className="mt-16 bg-slate-900 text-white rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden shadow-2xl">
+      <div className="mt-12 bg-slate-900 text-white rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden shadow-2xl">
         <div className="max-w-2xl mx-auto space-y-4 relative z-10">
           <div className="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center mx-auto border border-white/15">
             <Rocket className="w-5 h-5" />
