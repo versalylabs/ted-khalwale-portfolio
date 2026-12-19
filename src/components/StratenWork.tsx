@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Coverflow, CoverItem, QuoteSlider } from './Coverflow.tsx';
+import { Coverflow, CoverItem } from './Coverflow.tsx';
+import { VideoWheel } from './VideoWheel.tsx';
 
 interface Group {
   tab: string;
@@ -112,14 +113,10 @@ export const StratenWork: React.FC = () => {
         client work is shown with permission.
       </p>
 
-      <div className="mt-8">
-        <QuoteSlider quotes={testimonials} />
-      </div>
-
       <h4 className="mt-14 font-display text-4xl">Video</h4>
-      <p className="mt-1 text-sm text-slate-600">Property walkthroughs and promos. Swipe, or use the arrows, then press play on the centre video.</p>
+      <p className="mt-1 text-sm text-slate-600">Property walkthroughs and promos, with a few words from clients. Drag to spin, or press play on a video.</p>
       <div className="mt-4">
-        <Coverflow items={videoItems} ratio={9 / 16} />
+        <VideoWheel videos={videoItems} quotes={testimonials} />
       </div>
 
       <h4 className="mt-14 font-display text-4xl">Posts &amp; posters</h4>

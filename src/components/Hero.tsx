@@ -7,6 +7,7 @@ interface HeroProps {
   onOpenResume: () => void;
 }
 
+const DEFAULT_PORTRAIT = '/brand/portrait.webp';
 const VERBS = ['create', 'craft', 'build'];
 
 const TypedVerb: React.FC = () => {
@@ -36,6 +37,15 @@ const TypedVerb: React.FC = () => {
 };
 
 export const Hero: React.FC<HeroProps> = ({ profile, onViewWork, onOpenResume }) => {
+  const portrait = profile.photoUrl || DEFAULT_PORTRAIT;
+  const [glitching, setGlitching] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setGlitching(true), 5000);
+    return () => clearInterval(t);
+  }, []);
+
   const stats = [
     { value: `${profile.yearsExperience}+`, label: 'Years Experience' },
     { value: '20+', label: 'Systems Created' },
@@ -89,14 +99,24 @@ export const Hero: React.FC<HeroProps> = ({ profile, onViewWork, onOpenResume })
           </dl>
         </div>
 
-        <img
-          src={profile.photoUrl || '/brand/portrait.webp'}
-          alt={`Illustrated portrait of ${profile.name}`}
-          width={826}
-          height={1532}
-          fetchPriority="high"
-          className="portrait-glitch w-[72%] max-w-[24rem] lg:w-full h-auto mx-auto"
-        />
+        <div
+          className={`${glitching ? 'portrait-glitch ' : ''}relative w-[72%] max-w-[24rem] lg:w-full mx-auto`}
+          onPointerEnter={() => setGlitching(true)}
+          onAnimationEnd={() => setGlitching(false)}
+        >
+          <img
+            src={portrait}
+            alt={`Illustrated portrait of ${profile.name}`}
+            width={826}
+            height={1532}
+            fetchPriority="high"
+            className="portrait-base w-full h-auto"
+          />
+          {/* Drawn to line up with this portrait only, so skip it if the photo is changed in admin */}
+          {portrait === DEFAULT_PORTRAIT && (
+            <img src="/brand/portrait-glitch.webp" alt="" fetchPriority="low" className="portrait-color" />
+          )}
+        </div>
       </div>
     </section>
   );
