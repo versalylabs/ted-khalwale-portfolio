@@ -10,6 +10,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const sql = neon(process.env.DATABASE_URL!);
   try {
     if (req.method === 'GET') {
+      // Only public reads are shared. Authentication and writes remain same-origin.
+      res.setHeader('Access-Control-Allow-Origin', 'https://tedkhalwale.github.io');
       const rows = await sql`SELECT key, value FROM content`;
       return res.json(Object.fromEntries(rows.map((r) => [r.key, r.value])));
     }
