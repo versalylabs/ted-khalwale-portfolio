@@ -74,8 +74,8 @@ All portfolio data is centralized in **`src/data/portfolioData.ts`**:
 
 ```bash
 # Clone the repository
-git clone https://github.com/khalwaleted/portfolio.git
-cd portfolio
+git clone https://github.com/versalylabs/ted-khalwale-portfolio.git
+cd ted-khalwale-portfolio
 
 # Install dependencies
 npm install
@@ -96,36 +96,20 @@ This generates an optimized static bundle in the `dist/` directory.
 
 ## 🌐 Deployment Instructions
 
-### 1. Vercel
-1. Push your repository to GitHub.
-2. Import the project into [Vercel](https://vercel.com/).
-3. Framework Preset: **Vite**.
-4. Build Command: `npm run build`.
-5. Output Directory: `dist`.
-6. (Optional) Add `VITE_CONTACT_ENDPOINT` in Environment Variables.
-7. Click **Deploy**.
+The public portfolio is [tedkhalwale.github.io](https://tedkhalwale.github.io/).
 
-### 2. Netlify
-1. Connect repository in [Netlify](https://www.netlify.com/).
-2. Build command: `npm run build`.
-3. Publish directory: `dist`.
-4. Deploy!
+1. Push source changes to `main` in `versalylabs/ted-khalwale-portfolio`. For API or admin changes, deploy with `vercel --prod` from the linked project in `khalwaleted-7088s-projects`. The GitHub integration targets a different Vercel team.
+2. To publish frontend changes, use Node 24.4 or newer, Git and GitHub CLI signed in as TedKhalwale. Run `npm run publish:pages` from the project root. It builds and pushes only `dist/` to the `main` branch of [the Pages repository](https://github.com/TedKhalwale/tedkhalwale.github.io).
+3. Check the live site after GitHub Pages finishes publishing. The old Vercel address forwards visitors to Pages.
 
-### 3. Cloud Run / Docker
-A standard static web server (Nginx or Node `serve`) can host the `dist/` directory.
+Use [Admin Login](https://tedkhalwale.github.io/#admin) to manage content. Authentication and edits stay on Vercel. Pages reads published content on each visit, so admin edits need no rebuild.
+
+## Environment variables
+
+Keep `DATABASE_URL`, `SESSION_SECRET` and `ADMIN_PASSCODE` on the server. Never expose them in the Pages build. The optional public `VITE_CONTACT_ENDPOINT` overrides FormSubmit at build time.
 
 ---
 
-## 🔒 Environment Variables
-
-See `.env.example`:
-
-| Variable | Description | Default |
-|---|---|---|
-| `VITE_CONTACT_ENDPOINT` | Optional webhook endpoint for form submissions (e.g. Formspree) | `""` (uses direct mail client fallback) |
-| `VITE_APP_URL` | Canonical domain for SEO and social share cards | `https://ted-khalwale-portfolio-five.vercel.app` |
-
----
 
 ## 📄 License
 

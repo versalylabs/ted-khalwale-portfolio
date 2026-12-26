@@ -8,7 +8,7 @@ import {
   technicalArticles
 } from './data/portfolioData.ts';
 import { DeveloperProfile, Project, Article, SkillItem } from './types.ts';
-import { fetchRemoteContent, checkAdminSession } from './services/adminStorage.ts';
+import { backendOrigin, onPages, fetchRemoteContent, checkAdminSession } from './services/adminStorage.ts';
 import { Navbar } from './components/Navbar.tsx';
 import { Hero } from './components/Hero.tsx';
 import { AboutSection } from './components/AboutSection.tsx';
@@ -74,7 +74,15 @@ export default function App() {
     return false;
   });
   const [isAdminAuth, setIsAdminAuth] = useState<boolean>(false);
-  useEffect(() => { checkAdminSession().then(setIsAdminAuth); }, []);
+  useEffect(() => {
+    if (!onPages) checkAdminSession().then(setIsAdminAuth);
+  }, []);
+
+  useEffect(() => {
+    if (adminOpen && onPages) {
+      window.location.replace(`${backendOrigin}/#admin`);
+    }
+  }, [adminOpen]);
 
   // Global hash change listener for seamless URL navigation
   useEffect(() => {
@@ -310,7 +318,7 @@ export default function App() {
           />
         )}
 
-        {adminOpen && (
+        {adminOpen && !onPages && (
           <AdminDashboard
             isAuthenticated={isAdminAuth}
             onLoginSuccess={() => setIsAdminAuth(true)}

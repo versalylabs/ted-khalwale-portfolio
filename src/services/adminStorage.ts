@@ -1,5 +1,10 @@
 import { DeveloperProfile, Project, SkillItem, Article } from '../types.ts';
 
+// GitHub Pages only serves the public frontend. Keep signed sessions on the API host.
+export const publicOrigin = 'https://tedkhalwale.github.io';
+export const backendOrigin = 'https://ted-khalwale-portfolio-five.vercel.app';
+export const onPages = window.location.origin === publicOrigin;
+
 type ContentKey = 'profile' | 'projects' | 'skills' | 'articles';
 export type RemoteContent = Partial<{
   profile: DeveloperProfile;
@@ -19,7 +24,9 @@ const call = (path: string, method = 'GET', body?: unknown) =>
 // Public content lives in the database; callers fall back to the built-in defaults when this is empty or fails.
 export const fetchRemoteContent = async (): Promise<RemoteContent> => {
   try {
-    const res = await call('/api/content');
+    const res = onPages
+      ? await fetch(`${backendOrigin}/api/content`, { credentials: 'omit' })
+      : await call('/api/content');
     return res.ok ? await res.json() : {};
   } catch {
     return {};
